@@ -446,6 +446,115 @@
   border-bottom: 1px solid var(--rule);
 }
 
+.logSection {
+  padding: 38px 0 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sessionForm {
+  padding: 22px 24px 17px;
+  border: 1px solid var(--weeknote-border);
+  background: var(--weeknote-background);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 19px;
+}
+
+.formField {
+  display: grid;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.formFieldWide {
+  grid-column: span 2;
+}
+
+.formField small {
+  color: var(--subtle);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.formField input,
+.formField select,
+.formField textarea {
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.formField textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.formField input::placeholder,
+.formField textarea::placeholder {
+  color: var(--subtle);
+  opacity: 0.85;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.formNotice,
+.formError {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.formError {
+  color: var(--vermilion);
+}
+
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--ink-soft);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.saveButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.saveButton span {
+  color: var(--vermilion);
+  font-size: 15px;
+}
+
 .sectionHeading {
   display: flex;
   align-items: end;
@@ -603,6 +712,74 @@
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.03em;
+}
+
+.activitySectionStandalone {
+  padding: 38px 0 43px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sessionList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.sessionRow {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 5px;
+  border-bottom: 1px solid var(--rule);
+  animation: rise-in 400ms both;
+}
+
+.sessionTrack {
+  width: fit-content;
+  padding: 5px 6px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.sessionDetails {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sessionDetails a {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 12px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sessionDetails a:hover {
+  color: var(--vermilion);
+}
+
+.sessionDetails a span {
+  color: var(--vermilion);
+}
+
+.sessionDetails > span {
+  overflow: hidden;
+  color: var(--subtle);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sessionDuration {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  white-space: nowrap;
 }
 
 .emptyDot {
@@ -889,6 +1066,27 @@
 
   .trackCard {
     min-height: 160px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formFieldWide {
+    grid-column: auto;
+  }
+
+  .sessionForm {
+    padding: 18px 15px 15px;
+  }
+
+  .sessionRow {
+    grid-template-columns: 39px minmax(0, 1fr);
+  }
+
+  .sessionDuration {
+    grid-column: 2;
+    margin-top: -6px;
   }
 
   .reviewSection {

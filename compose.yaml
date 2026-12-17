@@ -1,0 +1,13 @@
+name: intern-tracker
+
+services:
+  mongo:
+    image: mongo:7.0.50-jammy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data_v7:/data/db
+
+volumes:
+  mongo_data_v7:

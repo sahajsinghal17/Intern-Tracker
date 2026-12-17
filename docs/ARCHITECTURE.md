@@ -4,21 +4,21 @@
 
 - Web app: Next.js App Router with TypeScript
 - API: separate Express REST API on Node.js with TypeScript
-- Database: local MongoDB, accessed through Mongoose
+- Database: local MongoDB 7.0.50 through Docker Compose, accessed through Mongoose
 - Repository: one repository containing separate web and API applications
 - Authentication: none for local 0.1
 
 ## Current implementation
 
-- web/ contains the generated Next.js App Router scaffold and a static dashboard design with a persistent dark/light theme preference.
+- web/ contains the Next.js App Router dashboard with a persistent dark/light theme preference.
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
-- The browser dashboard does not yet call the API.
-- Mongoose models and database connection are planned but not implemented.
-- No local MongoDB server is currently available in the development environment.
+- The dashboard uses a focused Client Component for the session form and live data; the surrounding page remains a Server Component.
+- The API connects to MongoDB at startup and implements POST /api/sessions, GET /api/sessions, and GET /api/summary. Session editing/deletion and weekly review persistence are not implemented yet.
+- compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
 
 ## Request and storage flow
 
-The intended flow is: browser pages and navigation through Next.js; JSON requests to Express; request validation and application rules in Express; Mongoose reads and writes MongoDB. The browser never connects directly to MongoDB.
+The flow is: the server-rendered Next.js page contains a small interactive Client Component; that component sends JSON requests to Express; Express validates the input and supplies the local ownerId; Mongoose reads and writes MongoDB. The browser never connects directly to MongoDB. The weekly summary groups this week's stored sessions by track in MongoDB.
 
 Future account connections and AI provider calls should be made by the server side so secret credentials are not exposed to the browser.
 
@@ -42,16 +42,20 @@ Track-specific details are added in 0.2. Mixed weekly goals arrive in 0.3. Event
 
 One review per user per calendar week. It supports user-written reflection fields such as wins, difficulties, and next focus. AI draft content is a later, separate capability and must not overwrite a user's own reflection.
 
-## Initial API surface planned
+## API surface
 
-- POST /api/sessions: validate and save a session
-- GET /api/sessions: list sessions, with date and track filters
-- PATCH /api/sessions/:id: edit a session
-- DELETE /api/sessions/:id: delete a session
-- GET /api/summary: calculate recent totals from saved sessions
-- GET and PUT /api/weekly-reviews/:weekStart: load or save a weekly review
+Implemented:
 
-Invalid input should return a clear client error. Unknown records should return not found. The exact response format and timezone handling will be specified during implementation.
+- POST /api/sessions: validate and save a session. The owner is assigned by the API, never accepted from the browser.
+- GET /api/sessions: list the newest 50 sessions; optional track filter.
+- GET /api/summary: return current-week totals and totals per track. The local API process timezone defines the start of the week.
+
+Still planned for 0.1:
+
+- PATCH /api/sessions/:id and DELETE /api/sessions/:id.
+- GET and PUT /api/weekly-reviews/:weekStart.
+
+Invalid session input returns a client error with a short explanation. Unknown-record responses will be defined with edit/delete.
 
 ## Local ownership and future accounts
 

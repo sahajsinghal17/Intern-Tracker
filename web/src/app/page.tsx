@@ -1,36 +1,6 @@
 import styles from "./page.module.css";
 import ThemeToggle from "./ThemeToggle";
-
-const tracks = [
-  {
-    code: "CP",
-    name: "Competitive programming",
-    description: "Problems, contests, and the patterns between them.",
-    tone: "vermilion",
-    index: "01",
-  },
-  {
-    code: "DSA",
-    name: "Data structures & algorithms",
-    description: "Practice, concepts, and problem-solving notes.",
-    tone: "cobalt",
-    index: "02",
-  },
-  {
-    code: "DL",
-    name: "Deep learning",
-    description: "Courses, experiments, and ideas worth keeping.",
-    tone: "moss",
-    index: "03",
-  },
-  {
-    code: "DEV",
-    name: "Development",
-    description: "Projects, milestones, and the things you ship.",
-    tone: "ochre",
-    index: "04",
-  },
-] as const;
+import SessionDashboard from "./SessionDashboard";
 
 export default function Home() {
   return (
@@ -109,8 +79,8 @@ export default function Home() {
               A personal journal for the hours, problems, experiments, and
               projects that make up your preparation.
             </p>
-            <a className={styles.primaryLink} href="#tracks">
-              Find your starting point
+            <a className={styles.primaryLink} href="#log">
+              Log your latest work
               <span aria-hidden="true">↘</span>
             </a>
           </div>
@@ -137,77 +107,9 @@ export default function Home() {
           <span className={styles.marginNote}>A record, not a scoreboard.</span>
         </section>
 
-        <section className={styles.weekSection} aria-labelledby="week-title">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>A quiet look back</p>
-              <h2 id="week-title">This week, so far</h2>
-            </div>
-            <span className={styles.sectionIndex}>01 / OVERVIEW</span>
-          </div>
-
-          <div className={styles.weekNote}>
-            <div className={styles.weekNoteMark} aria-hidden="true">✳</div>
-            <div>
-              <p className={styles.weekNoteTitle}>Your journal is ready.</p>
-              <p className={styles.weekNoteText}>
-                Once you log a session, this space will summarize your time and
-                activity by track. Your first entry is the only thing missing.
-              </p>
-            </div>
-            <span className={styles.noteDecoration} aria-hidden="true">START HERE</span>
-          </div>
-        </section>
-
-        <section className={styles.tracksSection} id="tracks" aria-labelledby="tracks-title">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Four parts of the same season</p>
-              <h2 id="tracks-title">Your preparation tracks</h2>
-            </div>
-            <span className={styles.sectionIndex}>02 / PRACTICE</span>
-          </div>
-
-          <div className={styles.trackGrid}>
-            {tracks.map((track) => (
-              <article
-                className={`${styles.trackCard} ${styles[track.tone]}`}
-                key={track.code}
-              >
-                <div className={styles.trackCardTop}>
-                  <span className={styles.trackIndex}>{track.index}</span>
-                  <span className={styles.trackCode}>{track.code}</span>
-                </div>
-                <h3>{track.name}</h3>
-                <p>{track.description}</p>
-                <div className={styles.trackCardBottom}>
-                  <span className={styles.emptyDot} />
-                  <span>No sessions logged yet</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <SessionDashboard />
 
         <div className={styles.lowerGrid}>
-          <section className={styles.activitySection} id="activity" aria-labelledby="activity-title">
-            <div className={styles.sectionHeading}>
-              <div>
-                <p className={styles.eyebrow}>The latest work</p>
-                <h2 id="activity-title">Recent activity</h2>
-              </div>
-              <span className={styles.sectionIndex}>03 / LOG</span>
-            </div>
-            <div className={styles.emptyActivity}>
-              <span className={styles.emptyGlyph} aria-hidden="true">—</span>
-              <p className={styles.emptyTitle}>Nothing on the page yet.</p>
-              <p className={styles.emptyText}>
-                Your sessions will appear here in the order you did them, with
-                a link back to the work.
-              </p>
-            </div>
-          </section>
-
           <section className={styles.reviewSection} id="review" aria-labelledby="review-title">
             <p className={styles.eyebrow}>A note to your future self</p>
             <h2 id="review-title">Weekly review</h2>

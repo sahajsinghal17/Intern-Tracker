@@ -18,6 +18,8 @@
 | D-012 | GitHub destination: sahajsinghal17/Intern-Tracker | User-selected repository for the project documentation and code | 2026-12-17 |
 | D-013 | Dark theme is the default; light theme remains selectable and the preference is saved locally | Reduce eye strain while preserving the approved original palette | 2026-12-17 |
 | D-014 | All staging, commits, and pushes are performed manually by the project owner | Keep Git history actions under the user's control | 2026-12-17 |
+| D-015 | Run local MongoDB through Docker Compose, bound to localhost with a named data volume | Keep setup project-scoped and data persistent across container stops | 2026-12-17 |
+| D-016 | Use MongoDB 7.0.50 in Docker Compose for this development host | MongoDB 8.0 exits on the Docker host kernel; official MongoDB notes 7.0 is unaffected | 2026-12-17 |
 
 ## Open before the relevant milestone
 

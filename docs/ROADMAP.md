@@ -4,6 +4,8 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.1 — Training journal
 
+**Current progress:** Local database connection, the common session model, session create/list endpoints, weekly totals, and the first connected dashboard flow are implemented. Session edit/delete, saved weekly reflections, and final verification remain.
+
 **Goal:** Record and review preparation activity locally.
 
 1. Create the TypeScript Next.js and Express applications in one repository.

@@ -4,7 +4,7 @@ A personal-first web app for organizing internship preparation across competitiv
 
 ## Current status
 
-Version 0.1 is in progress. The Next.js dashboard shell and Express API health endpoint are scaffolded. Session capture, database persistence, and the weekly review flow are not connected yet.
+Version 0.1 is in progress. The dashboard can create and list preparation sessions, show weekly totals by track, and link back to each activity. The API validates and stores entries in local MongoDB. Editing and deleting sessions, saved weekly reflections, and final verification are still to come.
 
 ## Agreed direction
 
@@ -23,7 +23,16 @@ The web app is in web/ and the API is in api/. Run each app in a separate termin
 - Web: change into web/ and run npm run dev. The site is served at http://localhost:3000.
 - API: change into api/ and run npm run dev. Its health endpoint is http://127.0.0.1:4000/api/health.
 
-MongoDB is not connected yet. Local database setup will be documented when that step is implemented.
+MongoDB 7.0.50 runs locally through Docker Compose. Start Docker Desktop, then from the repository root run `docker compose up -d`. The database is available at `127.0.0.1:27017`; its data is kept in a named Docker volume. To stop the container, run `docker compose down` from the repository root.
+
+## Local API
+
+- `GET /api/health` reports API and MongoDB availability.
+- `POST /api/sessions` validates and saves a session.
+- `GET /api/sessions` lists the latest 50 sessions; an optional `?track=CP` filter is available.
+- `GET /api/summary` returns this week's session and time totals, grouped by track.
+
+The API assigns a fixed local owner identifier. The browser cannot choose the owner. This is suitable for the local single-user stage; authenticated ownership is required before online multi-user use.
 
 ## Documentation
 
