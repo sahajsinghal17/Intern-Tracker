@@ -1,0 +1,27 @@
+# Decision log
+
+## Approved
+
+| ID | Decision | Rationale | Date |
+|---|---|---|---|
+| D-001 | Personal-first preparation tracker for CP, DSA, DL, and development | Keep 0.1 focused on the user's preparation workflow | 2026-12-17 |
+| D-002 | Manual-first activity capture | Make the core journal useful before external integrations | 2026-12-17 |
+| D-003 | Shared session fields: track, work item, duration, link, date, result, notes | Supports all four tracks; work item, duration, and link are mandatory | 2026-12-17 |
+| D-004 | Track-specific session details begin in 0.2 | Keep the first form consistent and low-friction | 2026-12-17 |
+| D-005 | No progress bars, streaks, scores, or gamified completion indicators | Present activity without turning preparation into scorekeeping | 2026-12-17 |
+| D-006 | Historical charts are allowed | Use charts to inspect past activity and trends | 2026-12-17 |
+| D-007 | Weekly review supports manual reflection and later optional AI drafts | Preserve user ownership while allowing AI assistance | 2026-12-17 |
+| D-008 | Events cover contests, registration dates, coursework, and project milestones; application tracking is deferred | Keep current scope focused on preparation | 2026-12-17 |
+| D-009 | Next.js App Router plus a separate Express REST API, TypeScript, Mongoose, and MongoDB | Keep navigation and API responsibilities clear while learning MERN | 2026-12-17 |
+| D-010 | Local development and local MongoDB first; no login in 0.1 | Simplify the personal first release; add authentication before online access | 2026-12-17 |
+| D-011 | Per-record ownerId from 0.1; multi-user accounts later | Prepare data separation without building accounts prematurely | 2026-12-17 |
+| D-012 | GitHub destination: sahajsinghal17/Intern-Tracker | User-selected repository for the project documentation and code | 2026-12-17 |
+
+## Open before the relevant milestone
+
+- Confirm exact track-specific fields before 0.2.
+- Decide event reminder behavior before 0.4.
+- Confirm project evidence workflow before 0.5.
+- Investigate which account integrations are available before 0.6.
+- Compare hosted and local language model options before 0.8.
+- Decide deployment and authentication scope before online access.
