@@ -4,7 +4,7 @@ A personal-first web app for organizing internship preparation across competitiv
 
 ## Current status
 
-Version 0.1 is in progress. The dashboard can create and list preparation sessions, show weekly totals by track, and link back to each activity. The API validates and stores entries in local MongoDB. Editing and deleting sessions, saved weekly reflections, and final verification are still to come.
+Version 0.1 is complete. The dashboard can create, edit, and delete preparation sessions, show weekly totals by track, and save a weekly reflection. The API validates and stores entries in local MongoDB.
 
 ## Agreed direction
 
@@ -31,6 +31,7 @@ MongoDB 7.0.50 runs locally through Docker Compose. Start Docker Desktop, then f
 - `POST /api/sessions` validates and saves a session.
 - `GET /api/sessions` lists the latest 50 sessions; an optional `?track=CP` filter is available.
 - `GET /api/summary` returns this week's session and time totals, grouped by track.
+- `GET /api/weekly-reviews/:weekStart` and `PUT /api/weekly-reviews/:weekStart` load and save one reflection per week. Use a Monday date in `YYYY-MM-DD` format.
 
 The API assigns a fixed local owner identifier. The browser cannot choose the owner. This is suitable for the local single-user stage; authenticated ownership is required before online multi-user use.
 

@@ -13,7 +13,7 @@
 - web/ contains the Next.js App Router dashboard with a persistent dark/light theme preference.
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
 - The dashboard uses a focused Client Component for the session form and live data; the surrounding page remains a Server Component.
-- The API connects to MongoDB at startup and implements POST /api/sessions, GET /api/sessions, and GET /api/summary. Session editing/deletion and weekly review persistence are not implemented yet.
+- The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
 - compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
 
 ## Request and storage flow
@@ -48,14 +48,15 @@ Implemented:
 
 - POST /api/sessions: validate and save a session. The owner is assigned by the API, never accepted from the browser.
 - GET /api/sessions: list the newest 50 sessions; optional track filter.
+- PATCH /api/sessions/:id: validate and update a session belonging to the local owner.
+- DELETE /api/sessions/:id: delete a session belonging to the local owner.
 - GET /api/summary: return current-week totals and totals per track. The local API process timezone defines the start of the week.
+- GET and PUT /api/weekly-reviews/:weekStart: load or save the owner's reflection for a Monday start date.
 
 Still planned for 0.1:
 
-- PATCH /api/sessions/:id and DELETE /api/sessions/:id.
-- GET and PUT /api/weekly-reviews/:weekStart.
 
-Invalid session input returns a client error with a short explanation. Unknown-record responses will be defined with edit/delete.
+Invalid session input returns a client error with a short explanation. Edit and delete return not found when the session is missing or does not belong to the local owner.
 
 ## Local ownership and future accounts
 

@@ -45,13 +45,16 @@ async function readError(response: Response) {
 export default function SessionDashboard() {
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(localDateInputValue);
   const [track, setTrack] = useState<TrackCode>("CP");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [formError, setFormError] = useState("");
   const [savedNotice, setSavedNotice] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [changeError, setChangeError] = useState("");
+  const [changing, setChanging] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoadError("");
@@ -74,8 +77,7 @@ export default function SessionDashboard() {
   }, []);
 
   useEffect(() => {
-    setDate(localDateInputValue());
-    void refresh();
+    queueMicrotask(() => void refresh());
   }, [refresh]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -113,6 +115,49 @@ export default function SessionDashboard() {
       setFormError(error instanceof Error ? error.message : "Could not save this session.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleEdit(event: FormEvent<HTMLFormElement>, sessionId: string) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    setChanging(true);
+    setChangeError("");
+    try {
+      const occurredAt = new Date(`${String(values.get("date"))}T12:00:00`).toISOString();
+      const response = await fetch(`${apiBase}/sessions/${sessionId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          track: values.get("track"),
+          title: values.get("title"),
+          durationMinutes: Number(values.get("durationMinutes")),
+          link: values.get("link"),
+          occurredAt,
+          result: values.get("result"),
+          notes: values.get("notes"),
+        }),
+      });
+      if (!response.ok) throw new Error(await readError(response));
+      setEditingId(null);
+      await refresh();
+    } catch (error) {
+      setChangeError(error instanceof Error ? error.message : "Could not update this session.");
+    } finally {
+      setChanging(false);
+    }
+  }
+
+  async function handleDelete(sessionId: string) {
+    if (!window.confirm("Delete this session from your journal?")) return;
+    setChangeError("");
+    try {
+      const response = await fetch(`${apiBase}/sessions/${sessionId}`, { method: "DELETE" });
+      if (!response.ok) throw new Error(await readError(response));
+      await refresh();
+    } catch (error) {
+      setChangeError(error instanceof Error ? error.message : "Could not delete this session.");
     }
   }
 
@@ -246,21 +291,43 @@ export default function SessionDashboard() {
             <p className={styles.emptyText}>Your sessions will appear here with a link back to the work.</p>
           </div>
         ) : (
+          <>
+          {changeError && <p className={styles.formError} role="alert">{changeError}</p>}
           <ol className={styles.sessionList}>
             {sessions.slice(0, 10).map((session) => (
               <li className={styles.sessionRow} key={session._id}>
                 <span className={`${styles.sessionTrack} ${styles[tracks.find((item) => item.code === session.track)?.tone ?? "vermilion"]}`}>{session.track}</span>
-                <div className={styles.sessionDetails}>
-                  <a href={session.link} target="_blank" rel="noreferrer">{session.title}<span aria-hidden="true"> ↗</span></a>
-                  <span>
-                    {new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(session.occurredAt))}
-                    {session.result ? ` · ${session.result}` : session.notes ? ` · ${session.notes}` : ""}
-                  </span>
-                </div>
-                <span className={styles.sessionDuration}>{session.durationMinutes} min</span>
+                {editingId === session._id ? (
+                  <form className={styles.inlineEdit} onSubmit={(event) => void handleEdit(event, session._id)}>
+                    <label>Track<select name="track" defaultValue={session.track}>{tracks.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}</select></label>
+                    <label>What you worked on<input name="title" required maxLength={160} defaultValue={session.title} /></label>
+                    <label>Minutes<input name="durationMinutes" type="number" required min={1} max={1440} defaultValue={session.durationMinutes} /></label>
+                    <label>Date<input name="date" type="date" required defaultValue={new Date(new Date(session.occurredAt).getTime() - new Date(session.occurredAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10)} /></label>
+                    <label>Link<input name="link" type="url" required defaultValue={session.link} /></label>
+                    <label>Result<input name="result" defaultValue={session.result ?? ""} /></label>
+                    <label className={styles.editWide}>Notes<textarea name="notes" rows={2} defaultValue={session.notes ?? ""} /></label>
+                    <div className={styles.editActions}>
+                      <button type="submit" disabled={changing}>{changing ? "Saving…" : "Save changes"}</button>
+                      <button type="button" onClick={() => setEditingId(null)}>Cancel</button>
+                    </div>
+                  </form>
+                ) : (
+                  <>
+                    <div className={styles.sessionDetails}>
+                      <a href={session.link} target="_blank" rel="noreferrer">{session.title}<span aria-hidden="true"> ↗</span></a>
+                      <span>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(session.occurredAt))}{session.result ? ` · ${session.result}` : session.notes ? ` · ${session.notes}` : ""}</span>
+                    </div>
+                    <span className={styles.sessionDuration}>{session.durationMinutes} min</span>
+                    <div className={styles.sessionActions}>
+                      <button type="button" onClick={() => { setChangeError(""); setEditingId(session._id); }}>Edit</button>
+                      <button type="button" onClick={() => void handleDelete(session._id)}>Delete</button>
+                    </div>
+                  </>
+                )}
               </li>
             ))}
           </ol>
+          </>
         )}
       </section>
     </>

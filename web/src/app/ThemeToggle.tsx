@@ -11,8 +11,8 @@ export default function ThemeToggle() {
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("intern-tracker-theme");
     const initialTheme: Theme = savedTheme === "light" ? "light" : "dark";
-    setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
+    queueMicrotask(() => setTheme(initialTheme));
   }, []);
 
   function selectTheme(nextTheme: Theme) {

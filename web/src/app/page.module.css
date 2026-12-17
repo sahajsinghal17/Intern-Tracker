@@ -782,6 +782,66 @@
   white-space: nowrap;
 }
 
+.sessionActions {
+  display: flex;
+  gap: 8px;
+  grid-column: 2 / -1;
+}
+
+.sessionActions button,
+.editActions button {
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.sessionActions button:hover,
+.editActions button:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.inlineEdit {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.inlineEdit label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.inlineEdit input,
+.inlineEdit select,
+.inlineEdit textarea {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 10px;
+}
+
+.editWide,
+.editActions {
+  grid-column: 1 / -1;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
 .emptyDot {
   width: 5px;
   height: 5px;
@@ -854,6 +914,42 @@
   padding: 21px 22px 17px;
   border: 1px solid var(--review-border);
   background: var(--review-background);
+}
+
+.reviewForm {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.reviewForm label {
+  display: grid;
+  gap: 6px;
+  color: var(--review-muted);
+  font-size: 10px;
+}
+
+.reviewForm textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--review-rule);
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--review-ink);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.reviewSaveRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reviewSaveRow .saveButton {
+  flex: 0 0 auto;
 }
 
 .reviewSection .eyebrow {
@@ -1087,6 +1183,11 @@
   .sessionDuration {
     grid-column: 2;
     margin-top: -6px;
+  }
+
+  .inlineEdit {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
   }
 
   .reviewSection {

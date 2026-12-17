@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import ThemeToggle from "./ThemeToggle";
 import SessionDashboard from "./SessionDashboard";
+import WeeklyReview from "./WeeklyReview";
 
 export default function Home() {
   return (
@@ -110,30 +111,7 @@ export default function Home() {
         <SessionDashboard />
 
         <div className={styles.lowerGrid}>
-          <section className={styles.reviewSection} id="review" aria-labelledby="review-title">
-            <p className={styles.eyebrow}>A note to your future self</p>
-            <h2 id="review-title">Weekly review</h2>
-            <p className={styles.reviewIntro}>
-              A few honest lines can make next week clearer.
-            </p>
-            <div className={styles.promptList}>
-              <div>
-                <span>01</span>
-                <p>What felt good this week?</p>
-              </div>
-              <div>
-                <span>02</span>
-                <p>Where did you get stuck?</p>
-              </div>
-              <div>
-                <span>03</span>
-                <p>What would you like to carry forward?</p>
-              </div>
-            </div>
-            <p className={styles.reviewFootnote}>
-              Your reflections stay yours. AI drafting can be added later, if you want it.
-            </p>
-          </section>
+          <WeeklyReview />
         </div>
 
         <footer className={styles.pageFooter}>

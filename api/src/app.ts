@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { isDatabaseConnected } from "./config/database.js";
 import sessionsRouter from "./routes/sessions.js";
+import weeklyReviewsRouter from "./routes/weekly-reviews.js";
 
 const app = express();
 const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
@@ -9,6 +10,7 @@ const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
 app.use(cors({ origin: webOrigin }));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", sessionsRouter);
+app.use("/api/weekly-reviews", weeklyReviewsRouter);
 
 app.get("/api/health", (_request, response) => {
   const connected = isDatabaseConnected();

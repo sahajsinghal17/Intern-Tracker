@@ -4,7 +4,7 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.1 — Training journal
 
-**Current progress:** Local database connection, the common session model, session create/list endpoints, weekly totals, and the first connected dashboard flow are implemented. Session edit/delete, saved weekly reflections, and final verification remain.
+**Status: Complete.** Local database connection, session create/list/edit/delete, weekly totals, saved weekly reflections, and the 0.1 walkthrough are complete.
 
 **Goal:** Record and review preparation activity locally.
 

@@ -64,6 +64,64 @@ router.post("/sessions", async (request, response, next) => {
   }
 });
 
+router.patch("/sessions/:id", async (request, response, next) => {
+  try {
+    const { track, title, durationMinutes, link, occurredAt, result, notes } = request.body ?? {};
+    if (!SESSION_TRACKS.includes(track)) {
+      response.status(400).json({ error: "Choose a valid preparation track." });
+      return;
+    }
+    if (typeof title !== "string" || !title.trim()) {
+      response.status(400).json({ error: "Describe what you worked on." });
+      return;
+    }
+    if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 1440) {
+      response.status(400).json({ error: "Time must be between 1 and 1,440 whole minutes." });
+      return;
+    }
+    if (typeof link !== "string" || !isHttpUrl(link)) {
+      response.status(400).json({ error: "Add a valid link starting with http:// or https://." });
+      return;
+    }
+    const session = await Session.findOneAndUpdate(
+      { _id: request.params.id, ownerId: LOCAL_OWNER_ID },
+      {
+        track,
+        title: title.trim(),
+        durationMinutes,
+        link: link.trim(),
+        ...(occurredAt ? { occurredAt: new Date(occurredAt) } : {}),
+        result: typeof result === "string" ? result.trim() : "",
+        notes: typeof notes === "string" ? notes.trim() : "",
+      },
+      { new: true, runValidators: true },
+    );
+    if (!session) {
+      response.status(404).json({ error: "Session not found." });
+      return;
+    }
+    response.json({ session });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.delete("/sessions/:id", async (request, response, next) => {
+  try {
+    const session = await Session.findOneAndDelete({
+      _id: request.params.id,
+      ownerId: LOCAL_OWNER_ID,
+    });
+    if (!session) {
+      response.status(404).json({ error: "Session not found." });
+      return;
+    }
+    response.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/summary", async (_request, response, next) => {
   try {
     const weekStart = new Date();
