@@ -16,6 +16,8 @@
 | D-010 | Local development and local MongoDB first; no login in 0.1 | Simplify the personal first release; add authentication before online access | 2026-12-17 |
 | D-011 | Per-record ownerId from 0.1; multi-user accounts later | Prepare data separation without building accounts prematurely | 2026-12-17 |
 | D-012 | GitHub destination: sahajsinghal17/Intern-Tracker | User-selected repository for the project documentation and code | 2026-12-17 |
+| D-013 | Dark theme is the default; light theme remains selectable and the preference is saved locally | Reduce eye strain while preserving the approved original palette | 2026-12-17 |
+| D-014 | All staging, commits, and pushes are performed manually by the project owner | Keep Git history actions under the user's control | 2026-12-17 |
 
 ## Open before the relevant milestone
 

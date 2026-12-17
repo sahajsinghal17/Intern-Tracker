@@ -8,13 +8,21 @@
 - Repository: one repository containing separate web and API applications
 - Authentication: none for local 0.1
 
+## Current implementation
+
+- web/ contains the generated Next.js App Router scaffold and a static dashboard design with a persistent dark/light theme preference.
+- api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
+- The browser dashboard does not yet call the API.
+- Mongoose models and database connection are planned but not implemented.
+- No local MongoDB server is currently available in the development environment.
+
 ## Request and storage flow
 
-The browser uses Next.js for pages and navigation. Session forms and dashboard views send JSON requests to the Express API. Express validates requests, applies application rules, and uses Mongoose to read or write MongoDB. The browser never connects directly to MongoDB.
+The intended flow is: browser pages and navigation through Next.js; JSON requests to Express; request validation and application rules in Express; Mongoose reads and writes MongoDB. The browser never connects directly to MongoDB.
 
 Future account connections and AI provider calls should be made by the server side so secret credentials are not exposed to the browser.
 
-## Initial records
+## Initial records planned for 0.1
 
 ### Session
 
@@ -34,7 +42,7 @@ Track-specific details are added in 0.2. Mixed weekly goals arrive in 0.3. Event
 
 One review per user per calendar week. It supports user-written reflection fields such as wins, difficulties, and next focus. AI draft content is a later, separate capability and must not overwrite a user's own reflection.
 
-## Initial API surface
+## Initial API surface planned
 
 - POST /api/sessions: validate and save a session
 - GET /api/sessions: list sessions, with date and track filters

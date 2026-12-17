@@ -1,0 +1,114 @@
+:root {
+  color-scheme: dark;
+  --paper: #1b1c19;
+  --sidebar-background: rgba(25, 26, 24, 0.94);
+  --ink: #eee9de;
+  --ink-soft: #d3cbbb;
+  --muted: #aaa69b;
+  --subtle: #858278;
+  --rule: #3b3c37;
+  --vermilion: #ee806d;
+  --cobalt: #8baee4;
+  --moss: #9eb18c;
+  --ochre: #d3b16f;
+  --nav-hover-background: #292a26;
+  --artwork-background: #25241f;
+  --artwork-border: #49453b;
+  --artwork-lines: rgba(169, 185, 209, 0.12);
+  --artwork-shadow: rgba(0, 0, 0, 0.16);
+  --weeknote-background: #25221e;
+  --weeknote-border: #4b4238;
+  --mark-border: #bf8062;
+  --accent-soft: rgba(238, 128, 109, 0.56);
+  --track-background: rgba(34, 35, 31, 0.82);
+  --track-hover-background: #252621;
+  --track-shadow: rgba(0, 0, 0, 0.18);
+  --empty-border: #505149;
+  --empty-background: rgba(34, 35, 31, 0.4);
+  --review-background: #252922;
+  --review-border: #444b3f;
+  --review-ink: #dfe4d7;
+  --review-muted: #a4ac9b;
+  --review-rule: rgba(180, 197, 165, 0.22);
+  --font-serif: "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-sans: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f7f4ec;
+  --sidebar-background: rgba(248, 245, 237, 0.82);
+  --ink: #292923;
+  --ink-soft: #49483f;
+  --muted: #77756c;
+  --subtle: #969185;
+  --rule: #ded9ce;
+  --vermilion: #cf533f;
+  --cobalt: #315f9c;
+  --moss: #687a5e;
+  --ochre: #b18743;
+  --nav-hover-background: #ece7dc;
+  --artwork-background: #eee7db;
+  --artwork-border: #c9bdae;
+  --artwork-lines: rgba(93, 110, 135, 0.12);
+  --artwork-shadow: rgba(48, 44, 36, 0.035);
+  --weeknote-background: #f1eadc;
+  --weeknote-border: #e3d8c6;
+  --mark-border: #ce8f68;
+  --accent-soft: rgba(170, 101, 75, 0.54);
+  --track-background: rgba(250, 248, 243, 0.66);
+  --track-hover-background: #fbf9f4;
+  --track-shadow: rgba(48, 44, 36, 0.035);
+  --empty-border: #cfc8bb;
+  --empty-background: rgba(250, 248, 243, 0.4);
+  --review-background: #e9ece4;
+  --review-border: #d5d0c4;
+  --review-ink: #41463b;
+  --review-muted: #74796c;
+  --review-rule: rgba(76, 88, 69, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 80% 2%, rgba(224, 216, 198, 0.055), transparent 34%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(207, 83, 63, 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

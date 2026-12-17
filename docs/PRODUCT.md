@@ -34,7 +34,7 @@ Mixed weekly goals may combine hours, session counts, and concrete outputs. Hist
 
 ## Visual direction
 
-A print-inspired training journal: warm ivory or paper-like surfaces, ink-dark text, vermilion and cobalt accents, editorial headings, compact statistics, and clear historical charts. Motion should support navigation and feedback without distracting from the work.
+A print-inspired training journal with editorial headings, compact statistics, and clear historical charts. The current interface uses warm accents and system fonts. Dark is the default theme, with the original light palette retained as a user-selectable option. Motion should support navigation and feedback without distracting from the work.
 
 ## AI direction
 
