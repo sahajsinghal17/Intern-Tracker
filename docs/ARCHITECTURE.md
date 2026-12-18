@@ -34,9 +34,10 @@ Future account connections and AI provider calls should be made by the server si
 - occurredAt: required, defaulting to the user's local current date
 - result: optional
 - notes: optional
+- details: optional per-track metadata (platform/activity, problem pattern/difficulty, material/topic, or project/work type)
 - createdAt and updatedAt: managed timestamps
 
-Track-specific details are added in 0.2. Mixed weekly goals arrive in 0.3. Events arrive in 0.4.
+Track-specific details arrive in 0.2. Mixed weekly goals arrive in 0.3. Events arrive in 0.4.
 
 ### Weekly review
 

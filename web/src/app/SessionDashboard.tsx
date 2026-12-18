@@ -14,6 +14,7 @@ type SessionRecord = {
   occurredAt: string;
   result?: string;
   notes?: string;
+  details?: Record<string, string>;
 };
 
 type TrackTotal = { sessions: number; minutes: number };
@@ -30,6 +31,70 @@ const tracks: { code: TrackCode; name: string; description: string; tone: string
   { code: "DL", name: "Deep learning", description: "Courses, experiments, and ideas worth keeping.", tone: "moss", index: "03" },
   { code: "DEV", name: "Development", description: "Projects, milestones, and the things you ship.", tone: "ochre", index: "04" },
 ];
+
+const trackDetailFields = {
+  CP: [
+    { name: "platform", label: "Platform", options: ["Codeforces", "AtCoder", "CodeChef", "CSES", "Other"] },
+    { name: "activityType", label: "Activity type", options: ["Problem", "Contest", "Upsolve"] },
+  ],
+  DSA: [
+    { name: "pattern", label: "Problem pattern", maxLength: 100 },
+    { name: "difficulty", label: "Difficulty", options: ["Easy", "Medium", "Hard"] },
+  ],
+  DL: [
+    { name: "materialType", label: "Material type", options: ["Course", "Paper", "Experiment", "Project"] },
+    { name: "topic", label: "Topic or model", maxLength: 160 },
+  ],
+  DEV: [
+    { name: "projectName", label: "Project", maxLength: 120 },
+    { name: "workType", label: "Work type", options: ["Feature", "Bug fix", "Learning", "Release"] },
+  ],
+} as const;
+
+function readTrackDetails(formData: FormData, selectedTrack: TrackCode) {
+  return Object.fromEntries(
+    trackDetailFields[selectedTrack]
+      .map((field) => [field.name, String(formData.get(`details.${field.name}`) ?? "").trim()])
+      .filter(([, value]) => value),
+  );
+}
+
+function formatDetails(details?: Record<string, string>) {
+  const labels: Record<string, string> = {
+    platform: "Platform",
+    activityType: "Activity",
+    pattern: "Pattern",
+    difficulty: "Difficulty",
+    materialType: "Material",
+    topic: "Topic",
+    projectName: "Project",
+    workType: "Work",
+  };
+  return Object.entries(details ?? {})
+    .filter(([, value]) => Boolean(value))
+    .map(([key, value]) => `${labels[key] ?? key}: ${value}`)
+    .join(" · ");
+}
+
+function TrackDetailsFields({ track, details = {} }: { track: TrackCode; details?: Record<string, string> }) {
+  return (
+    <div className={styles.detailsGrid}>
+      {trackDetailFields[track].map((field) => (
+        <label className={styles.formField} key={field.name}>
+          <span>{field.label} <small>optional</small></span>
+          {"options" in field ? (
+            <select name={`details.${field.name}`} defaultValue={details[field.name] ?? ""}>
+              <option value="">Choose if useful</option>
+              {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
+            </select>
+          ) : (
+            <input name={`details.${field.name}`} maxLength={field.maxLength} defaultValue={details[field.name] ?? ""} />
+          )}
+        </label>
+      ))}
+    </div>
+  );
+}
 
 function localDateInputValue() {
   const now = new Date();
@@ -53,6 +118,7 @@ export default function SessionDashboard() {
   const [formError, setFormError] = useState("");
   const [savedNotice, setSavedNotice] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingTrack, setEditingTrack] = useState<TrackCode>("CP");
   const [changeError, setChangeError] = useState("");
   const [changing, setChanging] = useState(false);
 
@@ -97,6 +163,7 @@ export default function SessionDashboard() {
       occurredAt: occurredAt.toISOString(),
       result: String(formData.get("result") ?? ""),
       notes: String(formData.get("notes") ?? ""),
+      details: readTrackDetails(formData, track),
     };
 
     try {
@@ -126,6 +193,7 @@ export default function SessionDashboard() {
     setChangeError("");
     try {
       const occurredAt = new Date(`${String(values.get("date"))}T12:00:00`).toISOString();
+      const editedTrack = String(values.get("track")) as TrackCode;
       const response = await fetch(`${apiBase}/sessions/${sessionId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -137,6 +205,7 @@ export default function SessionDashboard() {
           occurredAt,
           result: values.get("result"),
           notes: values.get("notes"),
+          details: readTrackDetails(values, editedTrack),
         }),
       });
       if (!response.ok) throw new Error(await readError(response));
@@ -180,6 +249,9 @@ export default function SessionDashboard() {
                 {tracks.map((item) => <option key={item.code} value={item.code}>{item.code} · {item.name}</option>)}
               </select>
             </label>
+            <div className={styles.formFieldWide}>
+              <TrackDetailsFields track={track} />
+            </div>
             <label className={`${styles.formField} ${styles.formFieldWide}`}>
               <span>What did you work on?</span>
               <input name="title" required maxLength={160} placeholder="e.g. Binary search on answer problems" />
@@ -299,13 +371,14 @@ export default function SessionDashboard() {
                 <span className={`${styles.sessionTrack} ${styles[tracks.find((item) => item.code === session.track)?.tone ?? "vermilion"]}`}>{session.track}</span>
                 {editingId === session._id ? (
                   <form className={styles.inlineEdit} onSubmit={(event) => void handleEdit(event, session._id)}>
-                    <label>Track<select name="track" defaultValue={session.track}>{tracks.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}</select></label>
+                    <label>Track<select name="track" value={editingTrack} onChange={(event) => setEditingTrack(event.target.value as TrackCode)}>{tracks.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}</select></label>
                     <label>What you worked on<input name="title" required maxLength={160} defaultValue={session.title} /></label>
                     <label>Minutes<input name="durationMinutes" type="number" required min={1} max={1440} defaultValue={session.durationMinutes} /></label>
                     <label>Date<input name="date" type="date" required defaultValue={new Date(new Date(session.occurredAt).getTime() - new Date(session.occurredAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10)} /></label>
                     <label>Link<input name="link" type="url" required defaultValue={session.link} /></label>
                     <label>Result<input name="result" defaultValue={session.result ?? ""} /></label>
                     <label className={styles.editWide}>Notes<textarea name="notes" rows={2} defaultValue={session.notes ?? ""} /></label>
+                    <div className={styles.editWide}><TrackDetailsFields key={editingTrack} track={editingTrack} details={session.details} /></div>
                     <div className={styles.editActions}>
                       <button type="submit" disabled={changing}>{changing ? "Saving…" : "Save changes"}</button>
                       <button type="button" onClick={() => setEditingId(null)}>Cancel</button>
@@ -315,11 +388,11 @@ export default function SessionDashboard() {
                   <>
                     <div className={styles.sessionDetails}>
                       <a href={session.link} target="_blank" rel="noreferrer">{session.title}<span aria-hidden="true"> ↗</span></a>
-                      <span>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(session.occurredAt))}{session.result ? ` · ${session.result}` : session.notes ? ` · ${session.notes}` : ""}</span>
+                      <span>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(session.occurredAt))}{session.result ? ` · ${session.result}` : session.notes ? ` · ${session.notes}` : ""}{formatDetails(session.details) ? ` · ${formatDetails(session.details)}` : ""}</span>
                     </div>
                     <span className={styles.sessionDuration}>{session.durationMinutes} min</span>
                     <div className={styles.sessionActions}>
-                      <button type="button" onClick={() => { setChangeError(""); setEditingId(session._id); }}>Edit</button>
+                      <button type="button" onClick={() => { setChangeError(""); setEditingTrack(session.track); setEditingId(session._id); }}>Edit</button>
                       <button type="button" onClick={() => void handleDelete(session._id)}>Delete</button>
                     </div>
                   </>

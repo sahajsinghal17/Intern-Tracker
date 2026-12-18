@@ -2,6 +2,25 @@ import mongoose, { Schema } from "mongoose";
 import type { InferSchemaType } from "mongoose";
 
 export const SESSION_TRACKS = ["CP", "DSA", "DL", "DEV"] as const;
+export const CP_PLATFORMS = ["Codeforces", "AtCoder", "CodeChef", "CSES", "Other"] as const;
+export const CP_ACTIVITY_TYPES = ["Problem", "Contest", "Upsolve"] as const;
+export const DSA_DIFFICULTIES = ["Easy", "Medium", "Hard"] as const;
+export const DL_MATERIAL_TYPES = ["Course", "Paper", "Experiment", "Project"] as const;
+export const DEV_WORK_TYPES = ["Feature", "Bug fix", "Learning", "Release"] as const;
+
+const sessionDetailsSchema = new Schema(
+  {
+    platform: { type: String, enum: CP_PLATFORMS },
+    activityType: { type: String, enum: CP_ACTIVITY_TYPES },
+    pattern: { type: String, trim: true, maxlength: 100 },
+    difficulty: { type: String, enum: DSA_DIFFICULTIES },
+    materialType: { type: String, enum: DL_MATERIAL_TYPES },
+    topic: { type: String, trim: true, maxlength: 160 },
+    projectName: { type: String, trim: true, maxlength: 120 },
+    workType: { type: String, enum: DEV_WORK_TYPES },
+  },
+  { _id: false },
+);
 
 const sessionSchema = new Schema(
   {
@@ -59,6 +78,7 @@ const sessionSchema = new Schema(
       trim: true,
       maxlength: 10000,
     },
+    details: { type: sessionDetailsSchema, default: () => ({}) },
   },
   { timestamps: true },
 );

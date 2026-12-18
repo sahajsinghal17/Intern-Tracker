@@ -20,7 +20,7 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.2 — Track details
 
-Add CP, DSA, DL, and development specific session details while keeping the common form. Final field choices will be confirmed before implementation.
+**Status: Complete.** Optional CP platform/activity type, DSA problem pattern/difficulty, DL material type/topic or model, and development project/work type fields are available in create and edit forms and appear in recent activity.
 
 ## 0.3 — Goals and history
 

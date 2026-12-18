@@ -22,6 +22,15 @@ Every session belongs to one of four tracks: CP, DSA, DL, or development.
 | Result | Optional | Free-form in 0.1; richer details arrive in 0.2 |
 | Notes | Optional | Reflection or context |
 
+### Track-specific session details (0.2)
+
+These fields are optional and appear based on the selected track:
+
+- **CP:** platform (Codeforces, AtCoder, CodeChef, CSES, or other); activity type (problem, contest, or upsolve).
+- **DSA:** problem pattern and difficulty (easy, medium, or hard).
+- **Deep learning:** material type (course, paper, experiment, or project); topic or model.
+- **Development:** project name and work type (feature, bug fix, learning, or release).
+
 ## Main experience
 
 The dashboard emphasizes a small today focus, recent sessions, and a calm weekly recap. The recap is computed from saved activity, such as session counts and time per track. Users can write a weekly reflection; AI can optionally draft one later.

@@ -1,6 +1,14 @@
 import { Router } from "express";
 import { LOCAL_OWNER_ID } from "../config/owner.js";
-import { Session, SESSION_TRACKS } from "../models/session.js";
+import {
+  CP_ACTIVITY_TYPES,
+  CP_PLATFORMS,
+  DEV_WORK_TYPES,
+  DL_MATERIAL_TYPES,
+  DSA_DIFFICULTIES,
+  Session,
+  SESSION_TRACKS,
+} from "../models/session.js";
 
 const router = Router();
 
@@ -46,6 +54,11 @@ router.post("/sessions", async (request, response, next) => {
       response.status(400).json({ error: "Add a valid link starting with http:// or https://." });
       return;
     }
+    const details = normalizeDetails(track, request.body?.details);
+    if (!details) {
+      response.status(400).json({ error: "Track details are invalid. Check the options and text lengths." });
+      return;
+    }
 
     const session = await Session.create({
       ownerId: LOCAL_OWNER_ID,
@@ -56,6 +69,7 @@ router.post("/sessions", async (request, response, next) => {
       ...(occurredAt ? { occurredAt: new Date(occurredAt) } : {}),
       ...(typeof result === "string" && result.trim() ? { result: result.trim() } : {}),
       ...(typeof notes === "string" && notes.trim() ? { notes: notes.trim() } : {}),
+      details,
     });
 
     response.status(201).json({ session });
@@ -83,6 +97,11 @@ router.patch("/sessions/:id", async (request, response, next) => {
       response.status(400).json({ error: "Add a valid link starting with http:// or https://." });
       return;
     }
+    const details = normalizeDetails(track, request.body?.details);
+    if (!details) {
+      response.status(400).json({ error: "Track details are invalid. Check the options and text lengths." });
+      return;
+    }
     const session = await Session.findOneAndUpdate(
       { _id: request.params.id, ownerId: LOCAL_OWNER_ID },
       {
@@ -93,6 +112,7 @@ router.patch("/sessions/:id", async (request, response, next) => {
         ...(occurredAt ? { occurredAt: new Date(occurredAt) } : {}),
         result: typeof result === "string" ? result.trim() : "",
         notes: typeof notes === "string" ? notes.trim() : "",
+        details,
       },
       { new: true, runValidators: true },
     );
@@ -167,6 +187,41 @@ function isHttpUrl(value: string): boolean {
   } catch {
     return false;
   }
+}
+
+function normalizeDetails(track: (typeof SESSION_TRACKS)[number], raw: unknown): Record<string, string> | null {
+  if (raw === undefined || raw === null) return {};
+  if (typeof raw !== "object" || Array.isArray(raw)) return null;
+  const values = raw as Record<string, unknown>;
+  const fields: Record<string, { maxLength?: number; options?: readonly string[] }> = {
+    ...(track === "CP" ? {
+      platform: { options: CP_PLATFORMS },
+      activityType: { options: CP_ACTIVITY_TYPES },
+    } : {}),
+    ...(track === "DSA" ? {
+      pattern: { maxLength: 100 },
+      difficulty: { options: DSA_DIFFICULTIES },
+    } : {}),
+    ...(track === "DL" ? {
+      materialType: { options: DL_MATERIAL_TYPES },
+      topic: { maxLength: 160 },
+    } : {}),
+    ...(track === "DEV" ? {
+      projectName: { maxLength: 120 },
+      workType: { options: DEV_WORK_TYPES },
+    } : {}),
+  };
+  const cleaned: Record<string, string> = {};
+  for (const [field, rule] of Object.entries(fields)) {
+    const value = values[field];
+    if (value === undefined || value === "") continue;
+    if (typeof value !== "string") return null;
+    const trimmed = value.trim();
+    if (rule.options && !rule.options.includes(trimmed)) return null;
+    if (rule.maxLength && trimmed.length > rule.maxLength) return null;
+    if (trimmed) cleaned[field] = trimmed;
+  }
+  return cleaned;
 }
 
 export default router;

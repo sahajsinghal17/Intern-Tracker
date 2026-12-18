@@ -474,6 +474,15 @@
   grid-column: span 2;
 }
 
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 19px;
+  padding: 14px;
+  border: 1px dashed var(--rule);
+  background: rgba(0, 0, 0, 0.04);
+}
+
 .formField small {
   color: var(--subtle);
   font-size: 9px;
@@ -811,6 +820,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   padding: 12px 0;
+}
+
+.inlineEdit .detailsGrid {
+  grid-column: 1 / -1;
 }
 
 .inlineEdit label {
@@ -1170,6 +1183,10 @@
 
   .formFieldWide {
     grid-column: auto;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
   }
 
   .sessionForm {

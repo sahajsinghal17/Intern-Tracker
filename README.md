@@ -4,7 +4,7 @@ A personal-first web app for organizing internship preparation across competitiv
 
 ## Current status
 
-Version 0.1 is complete. The dashboard can create, edit, and delete preparation sessions, show weekly totals by track, and save a weekly reflection. The API validates and stores entries in local MongoDB.
+Version 0.1 is complete. The dashboard can create, edit, and delete preparation sessions, show weekly totals by track, and save a weekly reflection. Version 0.2 adds optional fields for details specific to CP, DSA, deep learning, and development.
 
 ## Agreed direction
 
@@ -30,6 +30,7 @@ MongoDB 7.0.50 runs locally through Docker Compose. Start Docker Desktop, then f
 - `GET /api/health` reports API and MongoDB availability.
 - `POST /api/sessions` validates and saves a session.
 - `GET /api/sessions` lists the latest 50 sessions; an optional `?track=CP` filter is available.
+- Session details are optional and vary by track: platform/activity for CP, pattern/difficulty for DSA, material/topic for DL, and project/work type for development.
 - `GET /api/summary` returns this week's session and time totals, grouped by track.
 - `GET /api/weekly-reviews/:weekStart` and `PUT /api/weekly-reviews/:weekStart` load and save one reflection per week. Use a Monday date in `YYYY-MM-DD` format.
 
