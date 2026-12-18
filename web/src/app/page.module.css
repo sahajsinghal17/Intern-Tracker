@@ -514,6 +514,11 @@
   opacity: 0.85;
 }
 
+.unitPicker { display:grid; gap:5px; }
+.createUnitRow { display:flex; gap:5px; }
+.createUnitRow input { min-width:0; flex:1; }
+.createUnitRow button { border:1px solid var(--rule); background:transparent; color:var(--ink-soft); font:inherit; font-size:10px; cursor:pointer; padding:0 8px; }
+
 .formActions {
   display: flex;
   align-items: center;
@@ -929,6 +934,93 @@
   background: var(--review-background);
 }
 
+.goalsSection {
+  padding: 38px 0 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.goalForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+}
+
+.goalForm label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.goalForm input,
+.goalForm select {
+  min-height: 36px;
+  padding: 7px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.goalCancel,
+.goalActions button,
+.rangeButtons button {
+  padding: 7px 9px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.goalList,
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.goalCard,
+.chartGrid article {
+  padding: 15px;
+  border: 1px solid var(--rule);
+  background: var(--track-background);
+}
+
+.goalCard {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goalCard h3,
+.chartGrid h3 {
+  margin: 5px 0;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.goalCard p { margin: 0; color: var(--muted); font-size: 10px; }
+.goalCard > div:first-child > span { color: var(--vermilion); font-size: 9px; }
+.goalActions { display: flex; align-items: start; gap: 6px; }
+.goalActions button:hover,.rangeButtons button:hover,.rangeButtons button[aria-pressed="true"] { color: var(--vermilion); border-color: var(--vermilion); }
+.historyHeading { display:flex; justify-content:space-between; align-items:end; margin-top:34px; }
+.historyHeading h2 { margin:0; font-family:var(--font-serif); font-size:26px; font-weight:400; }
+.rangeButtons,.chartLegend { display:flex; gap:7px; flex-wrap:wrap; }
+.chartLegend { margin-top:14px; }
+.chartLegend span { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:9px; }
+.chartLegend i { width:7px; height:7px; border-radius:50%; }
+.historySvg { width:100%; overflow:visible; }
+.historySvg text { fill:var(--subtle); font:9px var(--font-sans); }
+.chartGridLine { stroke:var(--rule); stroke-width:1; }
+
 .reviewForm {
   display: grid;
   gap: 13px;
@@ -1169,7 +1261,9 @@
   }
 
   .trackGrid,
-  .lowerGrid {
+  .lowerGrid,
+  .goalList,
+  .chartGrid {
     grid-template-columns: 1fr;
   }
 

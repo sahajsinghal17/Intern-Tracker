@@ -2,6 +2,7 @@ import styles from "./page.module.css";
 import ThemeToggle from "./ThemeToggle";
 import SessionDashboard from "./SessionDashboard";
 import WeeklyReview from "./WeeklyReview";
+import WeeklyGoals from "./WeeklyGoals";
 
 export default function Home() {
   return (
@@ -109,6 +110,7 @@ export default function Home() {
         </section>
 
         <SessionDashboard />
+        <WeeklyGoals />
 
         <div className={styles.lowerGrid}>
           <WeeklyReview />

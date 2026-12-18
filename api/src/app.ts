@@ -3,6 +3,8 @@ import express from "express";
 import { isDatabaseConnected } from "./config/database.js";
 import sessionsRouter from "./routes/sessions.js";
 import weeklyReviewsRouter from "./routes/weekly-reviews.js";
+import weeklyGoalsRouter from "./routes/weekly-goals.js";
+import outputUnitsRouter from "./routes/output-units.js";
 
 const app = express();
 const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
@@ -11,6 +13,8 @@ app.use(cors({ origin: webOrigin }));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", sessionsRouter);
 app.use("/api/weekly-reviews", weeklyReviewsRouter);
+app.use("/api/weekly-goals", weeklyGoalsRouter);
+app.use("/api/output-units", outputUnitsRouter);
 
 app.get("/api/health", (_request, response) => {
   const connected = isDatabaseConnected();

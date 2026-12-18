@@ -78,6 +78,13 @@ const sessionSchema = new Schema(
       trim: true,
       maxlength: 10000,
     },
+    outputQuantity: {
+      type: Number,
+      min: 1,
+      max: 100000,
+      validate: { validator: Number.isInteger, message: "Output quantity must be a whole number." },
+    },
+    outputUnit: { type: String, trim: true, maxlength: 80 },
     details: { type: sessionDetailsSchema, default: () => ({}) },
   },
   { timestamps: true },

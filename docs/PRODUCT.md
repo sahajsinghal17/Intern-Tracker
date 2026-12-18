@@ -41,6 +41,16 @@ Events for contests, registration dates, coursework, and project milestones appe
 
 Mixed weekly goals may combine hours, session counts, and concrete outputs. Historical charts are allowed. The interface will not use progress bars, streaks, scores, or gamified completion indicators.
 
+### Weekly goals and history (0.3)
+
+- A user may keep multiple weekly targets across tracks. Each target measures time, number of sessions, or a concrete output.
+- Time and session totals come from saved sessions. A session may optionally record one positive whole-number output quantity and a unit label, such as `2 problems solved` or `1 experiment completed`.
+- Output units come from a shared per-track list. Users can create custom unit labels that become available in both session and goal forms.
+- An output goal counts only quantities with the same track and case-insensitively matching unit label. Units are not added across unlike work.
+- Weekly target values repeat each week until the user changes them. Historical charts describe recorded activity; they do not score past weeks against the current target.
+- Show actual and target in plain language. Do not add progress bars, streaks, or combined scores.
+- Historical views chart weekly time and session count by track. Offer 4, 12, and 26 week ranges.
+
 ## Visual direction
 
 A print-inspired training journal with editorial headings, compact statistics, and clear historical charts. The current interface uses warm accents and system fonts. Dark is the default theme, with the original light palette retained as a user-selectable option. Motion should support navigation and feedback without distracting from the work.

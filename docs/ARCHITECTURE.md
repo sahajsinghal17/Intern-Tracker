@@ -14,6 +14,7 @@
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
 - The dashboard uses a focused Client Component for the session form and live data; the surrounding page remains a Server Component.
 - The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
+- 0.3 adds weekly goal CRUD/current actuals, weekly activity history, and a per-track output-unit catalogue shared by sessions and goals.
 - compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
 
 ## Request and storage flow
@@ -53,6 +54,9 @@ Implemented:
 - DELETE /api/sessions/:id: delete a session belonging to the local owner.
 - GET /api/summary: return current-week totals and totals per track. The local API process timezone defines the start of the week.
 - GET and PUT /api/weekly-reviews/:weekStart: load or save the owner's reflection for a Monday start date.
+- GET/POST /api/weekly-goals: list goals with current actuals or create a recurring target; PUT/DELETE /api/weekly-goals/:id update or remove it.
+- GET /api/weekly-goals/history?weeks=4|12|26: weekly time and session totals by track.
+- GET/POST /api/output-units: list standard plus owner-created track units, or add a custom unit shared by session and goal forms.
 
 Still planned for 0.1:
 

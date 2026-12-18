@@ -36,7 +36,7 @@ router.get("/sessions", async (request, response, next) => {
 
 router.post("/sessions", async (request, response, next) => {
   try {
-    const { track, title, durationMinutes, link, occurredAt, result, notes } = request.body ?? {};
+    const { track, title, durationMinutes, link, occurredAt, result, notes, outputQuantity, outputUnit } = request.body ?? {};
 
     if (!SESSION_TRACKS.includes(track)) {
       response.status(400).json({ error: "Choose a valid preparation track." });
@@ -57,6 +57,11 @@ router.post("/sessions", async (request, response, next) => {
     const details = normalizeDetails(track, request.body?.details);
     if (!details) {
       response.status(400).json({ error: "Track details are invalid. Check the options and text lengths." });
+      return;
+    }
+    const output = normalizeOutput(outputQuantity, outputUnit);
+    if (!output) {
+      response.status(400).json({ error: "Enter a whole-number output quantity and its unit together." });
       return;
     }
 
@@ -70,6 +75,7 @@ router.post("/sessions", async (request, response, next) => {
       ...(typeof result === "string" && result.trim() ? { result: result.trim() } : {}),
       ...(typeof notes === "string" && notes.trim() ? { notes: notes.trim() } : {}),
       details,
+      ...output,
     });
 
     response.status(201).json({ session });
@@ -80,7 +86,7 @@ router.post("/sessions", async (request, response, next) => {
 
 router.patch("/sessions/:id", async (request, response, next) => {
   try {
-    const { track, title, durationMinutes, link, occurredAt, result, notes } = request.body ?? {};
+    const { track, title, durationMinutes, link, occurredAt, result, notes, outputQuantity, outputUnit } = request.body ?? {};
     if (!SESSION_TRACKS.includes(track)) {
       response.status(400).json({ error: "Choose a valid preparation track." });
       return;
@@ -102,6 +108,11 @@ router.patch("/sessions/:id", async (request, response, next) => {
       response.status(400).json({ error: "Track details are invalid. Check the options and text lengths." });
       return;
     }
+    const output = normalizeOutput(outputQuantity, outputUnit);
+    if (!output) {
+      response.status(400).json({ error: "Enter a whole-number output quantity and its unit together." });
+      return;
+    }
     const session = await Session.findOneAndUpdate(
       { _id: request.params.id, ownerId: LOCAL_OWNER_ID },
       {
@@ -113,6 +124,8 @@ router.patch("/sessions/:id", async (request, response, next) => {
         result: typeof result === "string" ? result.trim() : "",
         notes: typeof notes === "string" ? notes.trim() : "",
         details,
+        outputQuantity: output.outputQuantity,
+        outputUnit: output.outputUnit,
       },
       { new: true, runValidators: true },
     );
@@ -222,6 +235,16 @@ function normalizeDetails(track: (typeof SESSION_TRACKS)[number], raw: unknown):
     if (trimmed) cleaned[field] = trimmed;
   }
   return cleaned;
+}
+
+function normalizeOutput(quantity: unknown, unit: unknown): { outputQuantity?: number; outputUnit?: string } | null {
+  if (unit !== undefined && unit !== null && typeof unit !== "string") return null;
+  const hasQuantity = quantity !== undefined && quantity !== null && quantity !== "";
+  const hasUnit = typeof unit === "string" && unit.trim().length > 0;
+  if (!hasQuantity && !hasUnit) return {};
+  if (!hasQuantity || !hasUnit || typeof quantity !== "number" || !Number.isInteger(quantity) || quantity < 1 || quantity > 100000) return null;
+  if ((unit as string).trim().length > 80) return null;
+  return { outputQuantity: quantity, outputUnit: (unit as string).trim() };
 }
 
 export default router;

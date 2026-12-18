@@ -4,7 +4,7 @@ A personal-first web app for organizing internship preparation across competitiv
 
 ## Current status
 
-Version 0.1 is complete. The dashboard can create, edit, and delete preparation sessions, show weekly totals by track, and save a weekly reflection. Version 0.2 adds optional fields for details specific to CP, DSA, deep learning, and development.
+Versions 0.1 and 0.2 are complete. The dashboard logs preparation sessions with optional track details. 0.3 adds recurring weekly goals, named output tracking, and historical time/session charts.
 
 ## Agreed direction
 

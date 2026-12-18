@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import styles from "./page.module.css";
+import OutputUnitPicker from "./OutputUnitPicker";
 
 type TrackCode = "CP" | "DSA" | "DL" | "DEV";
 
@@ -15,6 +16,8 @@ type SessionRecord = {
   result?: string;
   notes?: string;
   details?: Record<string, string>;
+  outputQuantity?: number;
+  outputUnit?: string;
 };
 
 type TrackTotal = { sessions: number; minutes: number };
@@ -107,11 +110,16 @@ async function readError(response: Response) {
   return typeof body.error === "string" ? body.error : "The request could not be completed.";
 }
 
+function notifySessionsChanged() {
+  window.dispatchEvent(new Event("intern-tracker:sessions-changed"));
+}
+
 export default function SessionDashboard() {
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [date, setDate] = useState(localDateInputValue);
   const [track, setTrack] = useState<TrackCode>("CP");
+  const [outputUnit, setOutputUnit] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -119,6 +127,7 @@ export default function SessionDashboard() {
   const [savedNotice, setSavedNotice] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTrack, setEditingTrack] = useState<TrackCode>("CP");
+  const [editingOutputUnit, setEditingOutputUnit] = useState("");
   const [changeError, setChangeError] = useState("");
   const [changing, setChanging] = useState(false);
 
@@ -163,6 +172,8 @@ export default function SessionDashboard() {
       occurredAt: occurredAt.toISOString(),
       result: String(formData.get("result") ?? ""),
       notes: String(formData.get("notes") ?? ""),
+      outputQuantity: formData.get("outputQuantity") ? Number(formData.get("outputQuantity")) : undefined,
+      outputUnit: String(formData.get("outputUnit") ?? ""),
       details: readTrackDetails(formData, track),
     };
 
@@ -178,6 +189,7 @@ export default function SessionDashboard() {
       setDate(localDateInputValue());
       setSavedNotice("Session added to your journal.");
       await refresh();
+      notifySessionsChanged();
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "Could not save this session.");
     } finally {
@@ -205,12 +217,15 @@ export default function SessionDashboard() {
           occurredAt,
           result: values.get("result"),
           notes: values.get("notes"),
+          outputQuantity: values.get("outputQuantity") ? Number(values.get("outputQuantity")) : undefined,
+          outputUnit: values.get("outputUnit"),
           details: readTrackDetails(values, editedTrack),
         }),
       });
       if (!response.ok) throw new Error(await readError(response));
       setEditingId(null);
       await refresh();
+      notifySessionsChanged();
     } catch (error) {
       setChangeError(error instanceof Error ? error.message : "Could not update this session.");
     } finally {
@@ -225,6 +240,7 @@ export default function SessionDashboard() {
       const response = await fetch(`${apiBase}/sessions/${sessionId}`, { method: "DELETE" });
       if (!response.ok) throw new Error(await readError(response));
       await refresh();
+      notifySessionsChanged();
     } catch (error) {
       setChangeError(error instanceof Error ? error.message : "Could not delete this session.");
     }
@@ -245,7 +261,7 @@ export default function SessionDashboard() {
           <div className={styles.formGrid}>
             <label className={styles.formField}>
               <span>Track</span>
-              <select value={track} onChange={(event) => setTrack(event.target.value as TrackCode)}>
+              <select value={track} onChange={(event) => { setTrack(event.target.value as TrackCode); setOutputUnit(""); }}>
                 {tracks.map((item) => <option key={item.code} value={item.code}>{item.code} · {item.name}</option>)}
               </select>
             </label>
@@ -271,6 +287,14 @@ export default function SessionDashboard() {
             <label className={styles.formField}>
               <span>Result <small>optional</small></span>
               <input name="result" maxLength={2000} placeholder="Solved, learned, shipped…" />
+            </label>
+            <label className={styles.formField}>
+              <span>Output quantity <small>optional</small></span>
+              <input name="outputQuantity" type="number" min={1} max={100000} step={1} placeholder="e.g. 2" />
+            </label>
+            <label className={styles.formField}>
+              <span>Output unit <small>optional</small></span>
+              <OutputUnitPicker track={track} value={outputUnit} onChange={setOutputUnit} />
             </label>
             <label className={`${styles.formField} ${styles.formFieldWide}`}>
               <span>Notes <small>optional</small></span>
@@ -371,12 +395,14 @@ export default function SessionDashboard() {
                 <span className={`${styles.sessionTrack} ${styles[tracks.find((item) => item.code === session.track)?.tone ?? "vermilion"]}`}>{session.track}</span>
                 {editingId === session._id ? (
                   <form className={styles.inlineEdit} onSubmit={(event) => void handleEdit(event, session._id)}>
-                    <label>Track<select name="track" value={editingTrack} onChange={(event) => setEditingTrack(event.target.value as TrackCode)}>{tracks.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}</select></label>
+                    <label>Track<select name="track" value={editingTrack} onChange={(event) => { setEditingTrack(event.target.value as TrackCode); setEditingOutputUnit(""); }}>{tracks.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}</select></label>
                     <label>What you worked on<input name="title" required maxLength={160} defaultValue={session.title} /></label>
                     <label>Minutes<input name="durationMinutes" type="number" required min={1} max={1440} defaultValue={session.durationMinutes} /></label>
                     <label>Date<input name="date" type="date" required defaultValue={new Date(new Date(session.occurredAt).getTime() - new Date(session.occurredAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10)} /></label>
                     <label>Link<input name="link" type="url" required defaultValue={session.link} /></label>
                     <label>Result<input name="result" defaultValue={session.result ?? ""} /></label>
+                    <label>Output quantity<input name="outputQuantity" type="number" min={1} max={100000} step={1} defaultValue={session.outputQuantity ?? ""} /></label>
+                    <label>Output unit<OutputUnitPicker track={editingTrack} value={editingOutputUnit} onChange={setEditingOutputUnit} /></label>
                     <label className={styles.editWide}>Notes<textarea name="notes" rows={2} defaultValue={session.notes ?? ""} /></label>
                     <div className={styles.editWide}><TrackDetailsFields key={editingTrack} track={editingTrack} details={session.details} /></div>
                     <div className={styles.editActions}>
@@ -388,11 +414,11 @@ export default function SessionDashboard() {
                   <>
                     <div className={styles.sessionDetails}>
                       <a href={session.link} target="_blank" rel="noreferrer">{session.title}<span aria-hidden="true"> ↗</span></a>
-                      <span>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(session.occurredAt))}{session.result ? ` · ${session.result}` : session.notes ? ` · ${session.notes}` : ""}{formatDetails(session.details) ? ` · ${formatDetails(session.details)}` : ""}</span>
+                      <span>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(session.occurredAt))}{session.result ? ` · ${session.result}` : session.notes ? ` · ${session.notes}` : ""}{session.outputQuantity ? ` · ${session.outputQuantity} ${session.outputUnit}` : ""}{formatDetails(session.details) ? ` · ${formatDetails(session.details)}` : ""}</span>
                     </div>
                     <span className={styles.sessionDuration}>{session.durationMinutes} min</span>
                     <div className={styles.sessionActions}>
-                      <button type="button" onClick={() => { setChangeError(""); setEditingTrack(session.track); setEditingId(session._id); }}>Edit</button>
+                      <button type="button" onClick={() => { setChangeError(""); setEditingTrack(session.track); setEditingOutputUnit(session.outputUnit ?? ""); setEditingId(session._id); }}>Edit</button>
                       <button type="button" onClick={() => void handleDelete(session._id)}>Delete</button>
                     </div>
                   </>

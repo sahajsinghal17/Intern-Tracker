@@ -24,7 +24,20 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.3 — Goals and history
 
-Add mixed weekly goals based on time, sessions, and outputs, plus historical charts. Compare actuals with goals in plain language; do not add progress bars or scores.
+**Status: Complete.** Weekly goals, output quantity/unit tracking, shared per-track output units, immediate refresh after session changes, and 4/12/26-week activity charts are implemented and checked.
+
+**Proposed milestone plan:**
+
+1. Add optional positive whole-number output quantity and unit to sessions, including create/edit validation and display.
+2. Add weekly goal records for track, metric (minutes, sessions, or outputs), target, and output unit when relevant. Goals repeat weekly until changed.
+3. Add API routes to create, list, edit, and delete the local owner's weekly goals and to retrieve goal actuals for the current week.
+4. Add a dashboard section that presents actuals against targets in plain language, with no progress bars or scores.
+5. Add historical weekly time and session charts by track with 4, 12, and 26 week ranges.
+6. Update setup/product/architecture docs and verify goal calculations, unit matching, chart ranges, and validation.
+
+**Acceptance:** The user can define multiple track-specific targets for time, session count, or a named output unit; targets recur weekly until changed; actuals update from saved sessions; unlike output units never combine; history shows weekly time/session trends by track for each range; no progress bars, streaks, or aggregate score.
+
+**Verification:** API and UI walkthrough for each target type, CRUD, unit matching, weekly rollover, and 4/12/26 week charts. Automated tests are not included unless requested.
 
 ## 0.4 — Events
 
