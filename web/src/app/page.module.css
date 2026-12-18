@@ -1021,6 +1021,44 @@
 .historySvg text { fill:var(--subtle); font:9px var(--font-sans); }
 .chartGridLine { stroke:var(--rule); stroke-width:1; }
 
+.eventsSection { padding:38px 0 44px; border-bottom:1px solid var(--rule); }
+.eventsLayout { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:18px; }
+.eventCalendar,.upcomingEvents { border:1px solid var(--rule); background:var(--track-background); padding:14px; }
+.calendarToolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+.calendarToolbar > div:first-child { display:flex; align-items:center; gap:7px; }
+.calendarToolbar button { border:1px solid var(--rule); background:transparent; color:var(--ink-soft); padding:6px 8px; cursor:pointer; }
+.calendarToolbar strong { margin-left:7px; color:var(--ink-soft); font-size:12px; font-weight:500; }
+.calendarGrid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-top:1px solid var(--rule); border-left:1px solid var(--rule); }
+.calendarWeekday { padding:7px 4px; color:var(--subtle); font-size:9px; text-align:center; }
+.calendarDay { display:flex; min-height:84px; flex-direction:column; gap:4px; padding:5px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); overflow:hidden; color:var(--muted); font-size:10px; }
+.calendarWeek .calendarDay { min-height:180px; }
+.calendarDay > span { width:20px; height:20px; display:grid; place-items:center; }
+.calendarDay .todayMark { border-radius:50%; background:var(--vermilion); color:#fff; }
+.otherMonth { opacity:.4; }
+.calendarEvent { overflow:hidden; padding:3px 4px; border:0; border-left:2px solid var(--vermilion); background:var(--weeknote-background); color:var(--ink-soft); text-align:left; text-overflow:ellipsis; white-space:nowrap; font-size:8px; cursor:pointer; }
+.event_coursework { border-left-color:var(--cobalt); }
+.event_project_milestone { border-left-color:var(--moss); }
+.upcomingEvents h3,.eventManageList h3 { margin:4px 0 12px; color:var(--ink-soft); font:20px var(--font-serif); }
+.upcomingEvents article { display:grid; gap:4px; padding:10px 0; border-top:1px solid var(--rule); }
+.upcomingEvents time { color:var(--vermilion); font-size:9px; }
+.upcomingEvents article button { border:0; background:none; color:var(--ink-soft); text-align:left; font:12px var(--font-sans); cursor:pointer; }
+.upcomingEvents article span { color:var(--subtle); font-size:8px; text-transform:capitalize; }
+.eventFormDetails { margin-top:18px; border:1px solid var(--rule); padding:14px; }
+.eventFormDetails summary { color:var(--ink-soft); font-family:var(--font-serif); font-size:18px; cursor:pointer; }
+.eventForm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.eventForm label { display:grid; gap:5px; color:var(--muted); font-size:10px; }
+.eventForm input,.eventForm select,.eventForm textarea { width:100%; min-height:35px; padding:7px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font:inherit; font-size:11px; }
+.eventForm .allDayToggle { display:flex; align-items:center; }
+.eventForm .allDayToggle input { width:auto; min-height:0; }
+.eventWide,.eventActions { grid-column:1/-1; }
+.eventActions { display:flex; gap:8px; align-items:center; }
+.eventActions > button:not(.saveButton) { border:1px solid var(--rule); background:transparent; color:var(--muted); padding:8px 12px; cursor:pointer; }
+.eventManageList { margin-top:18px; }
+.eventManageList article { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--rule); }
+.eventManageList article span { color:var(--subtle); font-size:9px; }
+.eventManageList article strong { flex:1; color:var(--ink-soft); font-size:11px; }
+.eventManageList article button { border:1px solid var(--rule); background:transparent; color:var(--muted); padding:5px 7px; font-size:9px; cursor:pointer; }
+
 .reviewForm {
   display: grid;
   gap: 13px;
@@ -1263,9 +1301,16 @@
   .trackGrid,
   .lowerGrid,
   .goalList,
-  .chartGrid {
+  .chartGrid,
+  .eventsLayout {
     grid-template-columns: 1fr;
   }
+
+  .calendarToolbar { align-items:flex-start; flex-direction:column; }
+  .calendarDay { min-height:62px; padding:3px; }
+  .calendarWeek .calendarDay { min-height:120px; }
+  .eventForm { grid-template-columns:1fr; }
+  .eventWide,.eventActions { grid-column:auto; }
 
   .trackCard {
     min-height: 160px;

@@ -37,6 +37,13 @@ The dashboard emphasizes a small today focus, recent sessions, and a calm weekly
 
 Events for contests, registration dates, coursework, and project milestones appear in the calendar and dashboard from 0.4. Actual company application tracking and interview pipelines are out of scope for now.
 
+### Events (0.4)
+
+- Event types: contest (with optional registration deadline), coursework deadline, and project milestone.
+- Events are all-day by default. Users may switch to timed events; end date/time is optional.
+- Event status is upcoming, completed, or cancelled.
+- Show an upcoming list and month/week calendar views. Reminders are deferred.
+
 ## Progress presentation
 
 Mixed weekly goals may combine hours, session counts, and concrete outputs. Historical charts are allowed. The interface will not use progress bars, streaks, scores, or gamified completion indicators.

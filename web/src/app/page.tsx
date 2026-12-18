@@ -3,6 +3,7 @@ import ThemeToggle from "./ThemeToggle";
 import SessionDashboard from "./SessionDashboard";
 import WeeklyReview from "./WeeklyReview";
 import WeeklyGoals from "./WeeklyGoals";
+import EventsCalendar from "./EventsCalendar";
 
 export default function Home() {
   return (
@@ -34,8 +35,12 @@ export default function Home() {
               <span className={styles.navNumber}>03</span>
               Tracks
             </a>
-            <a className={styles.navLink} href="#review">
+            <a className={styles.navLink} href="#events">
               <span className={styles.navNumber}>04</span>
+              Calendar
+            </a>
+            <a className={styles.navLink} href="#review">
+              <span className={styles.navNumber}>05</span>
               Weekly review
             </a>
           </nav>
@@ -111,6 +116,7 @@ export default function Home() {
 
         <SessionDashboard />
         <WeeklyGoals />
+        <EventsCalendar />
 
         <div className={styles.lowerGrid}>
           <WeeklyReview />

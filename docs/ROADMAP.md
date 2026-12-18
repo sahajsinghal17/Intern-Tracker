@@ -41,7 +41,9 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.4 — Events
 
-Add manual contest rounds, registration dates, coursework, and project milestones. Show upcoming items on the dashboard and in a calendar. Reminder behavior is still open. Keep company application tracking out of scope.
+**Status: Complete.** Event model and create/list/edit/delete API, all-day default with optional times, contest registration deadlines, event statuses, upcoming list, and month/week calendar UI are implemented and confirmed. Reminders are deferred; company application tracking remains out of scope.
+
+**Acceptance:** The user can manage events, see upcoming active events, navigate month/week views, mark an event completed/cancelled, and edit/delete events. All-day is the default; timed and multi-day events are supported.
 
 ## 0.5 — Project evidence
 
