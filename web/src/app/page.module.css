@@ -1022,6 +1022,18 @@
 .chartGridLine { stroke:var(--rule); stroke-width:1; }
 
 .eventsSection { padding:38px 0 44px; border-bottom:1px solid var(--rule); }
+.connectedSection { padding:38px 0 44px; border-bottom:1px solid var(--rule); }
+.connectedGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; align-items:start; }
+.connectedCard { min-width:0; border:1px solid var(--rule); background:var(--track-background); padding:16px; }
+.connectedCard h3 { margin:0 0 12px; color:var(--ink-soft); font:20px var(--font-serif); }
+.connectedCard form { display:grid; gap:10px; }
+.connectedCard label { display:grid; gap:5px; color:var(--subtle); font-size:10px; }
+.connectedNote { margin:-6px 0 12px; color:var(--subtle); font-size:10px; line-height:1.5; }
+.connectedItems { display:grid; max-height:360px; overflow:auto; margin-top:14px; }
+.connectedItems article { display:grid; gap:4px; padding:10px 0; border-top:1px solid var(--rule); }
+.connectedItems time { color:var(--vermilion); font-size:9px; }
+.connectedItems a { color:var(--ink-soft); font-size:12px; }
+.connectedItems span { color:var(--subtle); font-size:10px; }
 .eventImportDetails { margin:0 0 16px; padding:12px 14px; border:1px solid var(--rule); background:var(--track-background); }
 .eventImportDetails summary { color:var(--ink-soft); font:16px var(--font-serif); cursor:pointer; }
 .eventImportRow { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin:12px 0 0; }
@@ -1238,9 +1250,17 @@
   .marginNote {
     right: 2%;
   }
+
+  .connectedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
+  .connectedGrid {
+    grid-template-columns: 1fr;
+  }
+
   .pageShell {
     display: block;
   }

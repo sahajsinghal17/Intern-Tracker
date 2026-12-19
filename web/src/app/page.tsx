@@ -5,6 +5,8 @@ import WeeklyReview from "./WeeklyReview";
 import WeeklyGoals from "./WeeklyGoals";
 import EventsCalendar from "./EventsCalendar";
 import ProjectsDashboard from "./ProjectsDashboard";
+import ConnectedActivity from "./ConnectedActivity";
+import JournalNavigation from "./JournalNavigation";
 
 export default function Home() {
   return (
@@ -23,28 +25,7 @@ export default function Home() {
 
         <div className={styles.navGroup}>
           <p className={styles.navLabel}>The journal</p>
-          <nav className={styles.navigation}>
-            <a className={styles.navLinkActive} href="#today">
-              <span className={styles.navNumber}>01</span>
-              Today
-            </a>
-            <a className={styles.navLink} href="#activity">
-              <span className={styles.navNumber}>02</span>
-              Activity
-            </a>
-            <a className={styles.navLink} href="#tracks">
-              <span className={styles.navNumber}>03</span>
-              Tracks
-            </a>
-            <a className={styles.navLink} href="#events">
-              <span className={styles.navNumber}>04</span>
-              Calendar
-            </a>
-            <a className={styles.navLink} href="#review">
-              <span className={styles.navNumber}>05</span>
-              Weekly review
-            </a>
-          </nav>
+          <JournalNavigation />
         </div>
 
         <div className={styles.sidebarNote}>
@@ -119,6 +100,7 @@ export default function Home() {
         <WeeklyGoals />
         <EventsCalendar />
         <ProjectsDashboard />
+        <ConnectedActivity />
 
         <div className={styles.lowerGrid}>
           <WeeklyReview />

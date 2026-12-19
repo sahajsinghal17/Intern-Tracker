@@ -6,7 +6,7 @@ Keep preparation activity for internship season in one place, make it easy to re
 
 ## Audience and initial boundary
 
-The first user is the project owner. The initial product is a preparation journal, not a job application tracker. Account connections, contest imports, online access, and AI assistance arrive in later releases.
+The first user is the project owner. The initial product is a preparation journal, not a job application tracker. Public account activity and contest imports are introduced in 0.6; online access and AI assistance remain later work.
 
 ## Core session record
 
@@ -33,7 +33,17 @@ These fields are optional and appear based on the selected track:
 
 ## Main experience
 
-The dashboard emphasizes a small today focus, recent sessions, and a calm weekly recap. The recap is computed from saved activity, such as session counts and time per track. Users can write a weekly reflection; AI can optionally draft one later.
+### Planned multi-page experience
+
+The app will move from one long dashboard to a small set of focused pages. The home page will show this week's activity so far, weekly goals, preparation tracks, and recent activity. Clear actions will lead to logging a session, opening the calendar, or managing projects. The sidebar will navigate between pages and reflect the page currently open.
+
+Connections and weekly review are not part of the planned primary experience. Their current implementations remain in the codebase until the redesign reaches those areas; do not expand them as product features in the meantime.
+
+The redesign will be implemented in small steps, keeping the app usable after each step. Folder reorganization will follow the same incremental approach, grouping web code by feature and keeping the separate API organized by domain.
+
+### Current experience before the redesign
+
+The current dashboard contains the existing journal, goals, calendar, projects, connected activity, and weekly review features. These remain available in the baseline version while the new page structure is introduced.
 
 Events for contests, registration dates, coursework, and project milestones appear in the calendar and dashboard from 0.4. Actual company application tracking and interview pipelines are out of scope for now.
 
@@ -54,6 +64,8 @@ Events for contests, registration dates, coursework, and project milestones appe
 ### Connections (0.6)
 
 - Choose a look-ahead window of 30 days, 3, 6, or 12 months before importing upcoming Codeforces contests into the calendar. Imports are deduplicated by Codeforces contest ID and can still be edited or deleted like manually entered events.
+- View recent public activity from GitHub and Codeforces, plus recent accepted submissions from LeetCode, by entering account usernames. This is read-only; it does not create or change journal sessions. Usernames are stored in browser local storage.
+- The LeetCode activity query is unofficial and may stop working if its public endpoint changes.
 - Keep manual calendar entry available. Additional account connections and contest sources require a separate data and access review.
 
 ## Progress presentation

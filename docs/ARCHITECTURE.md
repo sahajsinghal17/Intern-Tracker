@@ -17,8 +17,13 @@
 - The events feature adds GET/POST /api/events and PUT/DELETE /api/events/:id, with local-owner filtering.
 - 0.5 adds project CRUD and project detail APIs. Projects link to DEV sessions and project milestone events; deleting a project unlinks sessions and deletes its milestone events.
 - 0.6 adds a user-triggered Codeforces contest import. The API reads the public `contest.list` endpoint, stores upcoming events with their source and contest ID, and skips IDs already imported for the local owner. No Codeforces credentials are stored.
+- 0.6 adds on-demand, read-only recent activity lookups for public GitHub, Codeforces, and LeetCode usernames. The API makes upstream requests so browser CORS and provider credentials are not involved; usernames are kept in browser local storage. LeetCode's query is unofficial.
 - 0.3 adds weekly goal CRUD/current actuals, weekly activity history, and a per-track output-unit catalogue shared by sessions and goals.
 - compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
+
+## Planned application structure
+
+The current web app is a single long dashboard. The next redesign will introduce focused App Router pages while preserving the API and data model. The home route will summarize this week's activity, goals, tracks, and recent sessions; separate routes will handle session logging, the calendar, and projects. The folder cleanup will happen incrementally alongside those routes, grouping web UI by feature and API code by domain. Connections and weekly review are deferred from the planned primary flow.
 
 ## Request and storage flow
 
@@ -63,6 +68,7 @@ Implemented:
 - GET/POST /api/events: list or create contests, coursework deadlines, and project milestones.
 - PUT/DELETE /api/events/:id: edit or remove a local event.
 - POST /api/integrations/codeforces/contests/import: import upcoming public Codeforces contests within the requested `daysAhead` window (1–365 days), skipping previously imported contest IDs.
+- GET /api/integrations/activity?provider=github|codeforces|leetcode&username=...: look up recent public account activity. This endpoint does not write to MongoDB.
 
 Still planned for 0.1:
 

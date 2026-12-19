@@ -55,7 +55,19 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.6 — Connections
 
-**Status: In progress.** Codeforces upcoming contest import is implemented using its public contest API. Broader account connections and other contest sources remain under investigation. Keep manual entry available.
+**Status: In progress.** Codeforces upcoming contest import and read-only recent activity views for Codeforces, GitHub, and LeetCode are implemented. Usernames stay in the browser; activity is fetched on demand and does not create journal sessions. LeetCode uses an unofficial public query and may change without notice.
+
+## Next — Multi-page redesign
+
+**Status: Planned.** Establish a working baseline, then move from the long dashboard to focused pages in small, usable steps.
+
+1. Reshape the home page around this week's activity, weekly goals, preparation tracks, and recent activity.
+2. Add clear navigation to session logging, the calendar, and projects.
+3. Make the sidebar highlight the page currently open.
+4. Defer Connections and Weekly review from the primary experience.
+5. Reorganize web and API folders by feature/domain after the relevant pages are separated.
+
+Keep each step runnable and reviewable before continuing. The current implementation is the starting point; do not replace the whole app in one change.
 
 ## 0.7 — Insights
 
