@@ -7,6 +7,7 @@ import styles from "../../app/page.module.css";
 const links = [
   ["/", "Home"],
   ["/log", "Log a session"],
+  ["/activity", "Activity"],
   ["/calendar", "Calendar"],
   ["/projects", "Projects"],
   ["/goals", "Weekly goals"],

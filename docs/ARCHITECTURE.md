@@ -11,7 +11,7 @@
 ## Current implementation
 
 - web/ contains the Next.js App Router dashboard with a persistent dark/light theme preference.
-- The shared workspace layout lives in `web/src/app/(workspace)/`; `/` is the weekly home, with separate `/log`, `/calendar`, `/projects`, and `/goals` routes. The home fetches the existing summary, session, weekly-goal, and event APIs. `/log` renders only the session form.
+- The shared workspace layout lives in `web/src/app/(workspace)/`; `/` is the weekly home, with separate `/log`, `/activity`, `/calendar`, `/projects`, and `/goals` routes. The home fetches the existing summary, session, weekly-goal, and event APIs. `/log` renders only the session form; `/activity` retains session edit and delete controls.
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
 - The dashboard uses a focused Client Component for the session form and live data; the surrounding page remains a Server Component.
 - The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.

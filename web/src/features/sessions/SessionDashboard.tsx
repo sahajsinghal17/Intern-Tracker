@@ -116,7 +116,7 @@ function notifySessionsChanged() {
   window.dispatchEvent(new Event("intern-tracker:sessions-changed"));
 }
 
-export default function SessionDashboard({ logOnly = false }: { logOnly?: boolean }) {
+export default function SessionDashboard({ mode = "all" }: { mode?: "all" | "log" | "activity" }) {
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [date, setDate] = useState(localDateInputValue);
@@ -135,7 +135,7 @@ export default function SessionDashboard({ logOnly = false }: { logOnly?: boolea
   const [changing, setChanging] = useState(false);
 
   const refresh = useCallback(async () => {
-    if (logOnly) {
+    if (mode === "log") {
       setLoading(false);
       return;
     }
@@ -156,7 +156,7 @@ export default function SessionDashboard({ logOnly = false }: { logOnly?: boolea
     } finally {
       setLoading(false);
     }
-  }, [logOnly]);
+  }, [mode]);
 
   useEffect(() => {
     queueMicrotask(() => void refresh());
@@ -257,7 +257,7 @@ export default function SessionDashboard({ logOnly = false }: { logOnly?: boolea
 
   return (
     <>
-      <section className={styles.logSection} id="log" aria-labelledby="log-title">
+      {mode !== "activity" && <section className={styles.logSection} id="log" aria-labelledby="log-title">
         <div className={styles.sectionHeading}>
           <div>
             <p className={styles.eyebrow}>A new field note</p>
@@ -320,9 +320,9 @@ export default function SessionDashboard({ logOnly = false }: { logOnly?: boolea
             </button>
           </div>
         </form>
-      </section>
+      </section>}
 
-      {!logOnly && <>
+      {mode === "all" && <>
       <section className={styles.weekSection} aria-labelledby="week-title">
         <div className={styles.sectionHeading}>
           <div>
@@ -375,8 +375,9 @@ export default function SessionDashboard({ logOnly = false }: { logOnly?: boolea
           })}
         </div>
       </section>
+      </>}
 
-      <section className={styles.activitySectionStandalone} id="activity" aria-labelledby="activity-title">
+      {mode !== "log" && <section className={styles.activitySectionStandalone} id="activity" aria-labelledby="activity-title">
         <div className={styles.sectionHeading}>
           <div>
             <p className={styles.eyebrow}>The latest work</p>
@@ -441,8 +442,7 @@ export default function SessionDashboard({ logOnly = false }: { logOnly?: boolea
           </ol>
           </>
         )}
-      </section>
-      </>}
+      </section>}
     </>
   );
 }

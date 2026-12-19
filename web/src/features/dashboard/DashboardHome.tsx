@@ -100,7 +100,7 @@ export default function DashboardHome() {
     </section>
 
     <section className={styles.homeSection}>
-      <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>The latest work</p><h2>Recent activity</h2></div><Link href="/log">Open journal ↗</Link></div>
+      <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>The latest work</p><h2>Recent activity</h2></div><Link href="/activity">View all activity ↗</Link></div>
       {loading ? <p className={styles.formNotice}>Loading recent activity…</p> : sessions.length ? <ol className={styles.homeRecentList}>
         {sessions.slice(0, 6).map((session) => <li key={session._id}><span className={styles[trackStyles[session.track]]}>{session.track}</span><a href={session.link} target="_blank" rel="noreferrer">{session.title}</a><time>{new Date(session.occurredAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</time><span>{session.durationMinutes} min</span></li>)}
       </ol> : <p className={styles.formNotice}>No sessions yet. Start with <Link href="/log">a field note ↗</Link></p>}

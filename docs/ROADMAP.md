@@ -61,8 +61,8 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 **Status: In progress.** The shared route layout, focused weekly home, and separate log, calendar, projects, and goals routes are in place. Continue refining each route in small, usable steps.
 
-1. Reshape the home page around this week's activity, weekly goals, preparation tracks, and recent activity.
-2. Add clear navigation to session logging, the calendar, and projects.
+1. Reshape the home page around this week's activity, weekly goals, preparation tracks, recent activity, and near-term events.
+2. Add clear navigation to session logging, activity history, the calendar, and projects.
 3. Make the sidebar highlight the page currently open.
 4. Defer Connections and Weekly review from the primary experience.
 5. Reorganize web and API folders by feature/domain after the relevant pages are separated.

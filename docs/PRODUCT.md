@@ -43,7 +43,7 @@ The redesign will be implemented in small steps, keeping the app usable after ea
 
 ### Current route phase
 
-The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, calendar, projects, and goal management have separate routes. Connections and Weekly review are no longer part of the active page flow; their older components remain in the repository until the folder cleanup phase.
+The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, full activity history, calendar, projects, and goal management have separate routes. Connections and Weekly review are no longer part of the active page flow; their older components remain in the repository until the folder cleanup phase.
 
 Events for contests, registration dates, coursework, and project milestones appear in the calendar and dashboard from 0.4. Actual company application tracking and interview pipelines are out of scope for now.
 
