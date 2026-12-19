@@ -17,8 +17,7 @@
 - The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
 - The events feature adds GET/POST /api/events and PUT/DELETE /api/events/:id, with local-owner filtering.
 - 0.5 adds project CRUD and project detail APIs. Projects link to DEV sessions and project milestone events; deleting a project unlinks sessions and deletes its milestone events.
-- 0.6 adds a user-triggered Codeforces contest import. The API reads the public `contest.list` endpoint, stores upcoming events with their source and contest ID, and skips IDs already imported for the local owner. No Codeforces credentials are stored.
-- 0.6 adds on-demand, read-only recent activity lookups for public GitHub, Codeforces, and LeetCode usernames. The API makes upstream requests so browser CORS and provider credentials are not involved; usernames are kept in browser local storage. LeetCode's query is unofficial.
+- The integrations API currently contains an experimental Codeforces contest importer and public GitHub, Codeforces, and LeetCode activity lookups. These endpoints are retained in code but are outside the planned product scope and are not linked from active pages.
 - 0.3 adds weekly goal CRUD/current actuals, weekly activity history, and a per-track output-unit catalogue shared by sessions and goals.
 - compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
 
@@ -41,13 +40,13 @@ web/src/
     shared/            # form controls used by multiple features
 ```
 
-The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those feature boundaries and avoid moving files without a route or ownership benefit. Connections and weekly review are deferred from the active page flow.
+The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those boundaries and avoid moving files without a route or ownership benefit. External Connections are outside the product plan. Weekly review remains planned for integration with the goals experience in 0.7 and 0.8.
 
 ## Request and storage flow
 
 The flow is: the server-rendered Next.js page contains a small interactive Client Component; that component sends JSON requests to Express; Express validates the input and supplies the local ownerId; Mongoose reads and writes MongoDB. The browser never connects directly to MongoDB. The weekly summary groups this week's stored sessions by track in MongoDB.
 
-Future account connections and AI provider calls should be made by the server side so secret credentials are not exposed to the browser.
+If external providers are reconsidered later, calls should be made by the server side so credentials are not exposed to the browser.
 
 ## Initial records planned for 0.1
 

@@ -53,29 +53,26 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 **Verification:** Automated project lifecycle API test plus a manual UI walkthrough of project CRUD, milestone CRUD, session linking, and deletion behavior.
 
-## 0.6 — Connections
+## 0.6 — Focused multi-page workspace
 
-**Status: Complete.** Codeforces upcoming contest import and read-only recent activity views for Codeforces, GitHub, and LeetCode are implemented. Usernames stay in the browser; activity is fetched on demand and does not create journal sessions. LeetCode uses an unofficial public query and may change without notice.
-
-## Next — Multi-page redesign
-
-**Status: In progress.** The shared route layout, focused weekly home, and separate log, calendar, projects, and goals routes are in place. Continue refining each route in small, usable steps.
+**Status: Complete.** The focused weekly home, shared route layout, separate log/activity/calendar/projects/goals pages, feature-oriented web structure, and current-page sidebar navigation are implemented. Connections are not a product milestone.
 
 1. Reshape the home page around this week's activity, weekly goals, preparation tracks, recent activity, and near-term events.
 2. Add clear navigation to session logging, activity history, the calendar, and projects.
 3. Make the sidebar highlight the page currently open.
-4. Defer Connections and Weekly review from the primary experience.
-5. Reorganize web and API folders by feature/domain after the relevant pages are separated.
+4. Keep the session logging page focused on the form while preserving session edit/delete in activity history.
+5. Keep Connections out of the primary experience; retain Weekly review for later integration with goals.
+6. Organize web UI by feature and keep the API's config, model, and route boundaries clear.
 
-Keep each step runnable and reviewable before continuing. The current implementation is the starting point; do not replace the whole app in one change.
+The redesign was implemented in small, usable steps while preserving existing session, calendar, project, and goal workflows.
 
 ## 0.7 — Insights
 
-Add historical views and explanations of patterns across tracks and outcomes, grounded in saved activity.
+Expand the weekly goals experience with historical views, explanations of patterns across tracks and outcomes, and a manual weekly reflection. Ground insights in saved activity.
 
-## 0.8 — AI review
+## 0.8 — AI-assisted review
 
-Compare a hosted ChatGPT API with a local model using quality, cost, response time, setup effort, and privacy. Add an optional, editable review draft alongside manual reflection. Keep charts tied to app data.
+Add an optional, editable AI draft to the weekly review and compare hosted and local models using quality, cost, response time, setup effort, and privacy. Keep charts tied to app data.
 
 ## 0.9 — Release readiness
 

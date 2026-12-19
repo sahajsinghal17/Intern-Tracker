@@ -20,14 +20,14 @@
 | D-014 | All staging, commits, and pushes are performed manually by the project owner | Keep Git history actions under the user's control | 2026-12-17 |
 | D-015 | Run local MongoDB through Docker Compose, bound to localhost with a named data volume | Keep setup project-scoped and data persistent across container stops | 2026-12-17 |
 | D-016 | Use MongoDB 7.0.50 in Docker Compose for this development host | MongoDB 8.0 exits on the Docker host kernel; official MongoDB notes 7.0 is unaffected | 2026-12-17 |
-| D-017 | Redesign the long dashboard as a small multi-page preparation app | Keep the home page focused on weekly activity, goals, tracks, and recent sessions, with direct paths to logging, calendar, and projects | 2026-12-19 |
-| D-018 | Defer Connections and Weekly review from the primary product flow | Keep the next iteration centered on the daily preparation workflow | 2026-12-19 |
+| D-017 | Redesign the long dashboard as a small multi-page preparation app | Keep the home page focused on weekly activity, goals, tracks, recent sessions, and near-term events, with direct paths to logging, calendar, and projects | 2026-12-19 |
+| D-018 | Remove Connections as a product milestone; expand Weekly review within the goals experience in 0.7 and 0.8 | External activity connections add little practical value, while reflection remains useful as part of reviewing weekly preparation | 2026-12-19 |
 
 ## Open before the relevant milestone
 
 - Confirm exact track-specific fields before 0.2.
 - Decide event reminder behavior before 0.4.
 - Confirm project evidence workflow before 0.5.
-- Before expanding 0.6 beyond public GitHub, Codeforces, and LeetCode activity, review each source's data and access methods.
-- Compare hosted and local language model options before 0.8.
+- Decide whether to remove the unused experimental account activity UI/API code during a later cleanup.
+- Compare hosted and local language model options for the 0.8 weekly review.
 - Decide deployment and authentication scope before online access.

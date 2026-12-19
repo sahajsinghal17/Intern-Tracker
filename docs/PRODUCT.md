@@ -6,7 +6,7 @@ Keep preparation activity for internship season in one place, make it easy to re
 
 ## Audience and initial boundary
 
-The first user is the project owner. The initial product is a preparation journal, not a job application tracker. Public account activity and contest imports are introduced in 0.6; online access and AI assistance remain later work.
+The first user is the project owner. The product is a preparation journal, not a job application tracker. External account activity connections are not part of the planned product. Online access and AI assistance remain out of the current scope.
 
 ## Core session record
 
@@ -33,17 +33,17 @@ These fields are optional and appear based on the selected track:
 
 ## Main experience
 
-### Planned multi-page experience
+### Multi-page experience (0.6)
 
-The app will move from one long dashboard to a small set of focused pages. The home page will show this week's activity so far, weekly goals, preparation tracks, recent activity, and events today or within the next seven days. Clear actions will lead to logging a session, opening the calendar, managing projects, and opening weekly goals. The session logging page will contain only the session form. The sidebar will navigate between pages and reflect the page currently open.
+The app uses a set of focused pages. The home page shows this week's activity so far, weekly goals, preparation tracks, recent activity, and events today or within the next seven days. Clear actions lead to logging a session, opening the calendar, managing projects, and opening weekly goals. The session logging page contains only the session form; full session history and edit/delete controls live on the activity page. The sidebar navigates between pages and highlights the current page.
 
-Connections and weekly review are not part of the planned primary experience. Their current implementations remain in the codebase until the redesign reaches those areas; do not expand them as product features in the meantime.
+External account Connections are not part of the planned product. Weekly review remains planned and will grow within the goals experience in 0.7 and 0.8.
 
-The redesign will be implemented in small steps, keeping the app usable after each step. Folder reorganization will follow the same incremental approach, grouping web code by feature and keeping the separate API organized by domain.
+The redesign was implemented in small steps, keeping the app usable after each step. Web UI is grouped by feature, and the separate API remains organized into configuration, models, and routes.
 
 ### Current route phase
 
-The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, full activity history, calendar, projects, and goal management have separate routes. Connections and Weekly review are no longer part of the active page flow; their older components remain in the repository until the folder cleanup phase.
+The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, full activity history, calendar, projects, and goal management have separate routes. Weekly review is not on a separate route yet; it is planned as part of the goals experience. External Connections are out of scope.
 
 Events for contests, registration dates, coursework, and project milestones appear in the calendar and dashboard from 0.4. Actual company application tracking and interview pipelines are out of scope for now.
 
@@ -61,12 +61,9 @@ Events for contests, registration dates, coursework, and project milestones appe
 - Project milestones are calendar events with planned, in-progress, or completed status and up to 20 evidence links.
 - Deleting a project also deletes its milestones; the calendar refreshes immediately.
 
-### Connections (0.6)
+### Integrations outside planned scope
 
-- Choose a look-ahead window of 30 days, 3, 6, or 12 months before importing upcoming Codeforces contests into the calendar. Imports are deduplicated by Codeforces contest ID and can still be edited or deleted like manually entered events.
-- View recent public activity from GitHub and Codeforces, plus recent accepted submissions from LeetCode, by entering account usernames. This is read-only; it does not create or change journal sessions. Usernames are stored in browser local storage.
-- The LeetCode activity query is unofficial and may stop working if its public endpoint changes.
-- Keep manual calendar entry available. Additional account connections and contest sources require a separate data and access review.
+The repository contains experimental Codeforces contest import and public account activity lookup code. These are not part of the product roadmap; calendar events remain manageable manually. Revisit integrations only if a specific preparation workflow makes them useful.
 
 ## Progress presentation
 
