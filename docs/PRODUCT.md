@@ -51,6 +51,11 @@ Events for contests, registration dates, coursework, and project milestones appe
 - Project milestones are calendar events with planned, in-progress, or completed status and up to 20 evidence links.
 - Deleting a project also deletes its milestones; the calendar refreshes immediately.
 
+### Connections (0.6)
+
+- Choose a look-ahead window of 30 days, 3, 6, or 12 months before importing upcoming Codeforces contests into the calendar. Imports are deduplicated by Codeforces contest ID and can still be edited or deleted like manually entered events.
+- Keep manual calendar entry available. Additional account connections and contest sources require a separate data and access review.
+
 ## Progress presentation
 
 Mixed weekly goals may combine hours, session counts, and concrete outputs. Historical charts are allowed. The interface will not use progress bars, streaks, scores, or gamified completion indicators.

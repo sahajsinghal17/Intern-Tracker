@@ -16,6 +16,7 @@
 - The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
 - The events feature adds GET/POST /api/events and PUT/DELETE /api/events/:id, with local-owner filtering.
 - 0.5 adds project CRUD and project detail APIs. Projects link to DEV sessions and project milestone events; deleting a project unlinks sessions and deletes its milestone events.
+- 0.6 adds a user-triggered Codeforces contest import. The API reads the public `contest.list` endpoint, stores upcoming events with their source and contest ID, and skips IDs already imported for the local owner. No Codeforces credentials are stored.
 - 0.3 adds weekly goal CRUD/current actuals, weekly activity history, and a per-track output-unit catalogue shared by sessions and goals.
 - compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
 
@@ -61,6 +62,7 @@ Implemented:
 - GET/POST /api/output-units: list standard plus owner-created track units, or add a custom unit shared by session and goal forms.
 - GET/POST /api/events: list or create contests, coursework deadlines, and project milestones.
 - PUT/DELETE /api/events/:id: edit or remove a local event.
+- POST /api/integrations/codeforces/contests/import: import upcoming public Codeforces contests within the requested `daysAhead` window (1–365 days), skipping previously imported contest IDs.
 
 Still planned for 0.1:
 

@@ -55,7 +55,7 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.6 — Connections
 
-Investigate external account connections and contest schedule imports. Implement sources only after checking their available data and access methods. Keep manual entry available.
+**Status: In progress.** Codeforces upcoming contest import is implemented using its public contest API. Broader account connections and other contest sources remain under investigation. Keep manual entry available.
 
 ## 0.7 — Insights
 

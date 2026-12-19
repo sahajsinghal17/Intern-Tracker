@@ -1022,6 +1022,11 @@
 .chartGridLine { stroke:var(--rule); stroke-width:1; }
 
 .eventsSection { padding:38px 0 44px; border-bottom:1px solid var(--rule); }
+.eventImportDetails { margin:0 0 16px; padding:12px 14px; border:1px solid var(--rule); background:var(--track-background); }
+.eventImportDetails summary { color:var(--ink-soft); font:16px var(--font-serif); cursor:pointer; }
+.eventImportRow { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin:12px 0 0; }
+.eventImportRow label { display:grid; gap:5px; color:var(--subtle); font-size:10px; }
+.eventImportRow .formNotice { margin:0; }
 .eventsLayout { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:18px; }
 .eventCalendar,.upcomingEvents { border:1px solid var(--rule); background:var(--track-background); padding:14px; }
 .calendarToolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }

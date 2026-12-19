@@ -43,6 +43,9 @@ export default function EventsCalendar() {
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importMessage, setImportMessage] = useState("");
+  const [importDaysAhead, setImportDaysAhead] = useState("90");
 
   const load = useCallback(async () => {
     const response = await fetch(`${api}/events`);
@@ -101,6 +104,31 @@ export default function EventsCalendar() {
     await load();
   }
 
+  async function importCodeforcesContests() {
+    setImporting(true);
+    setError("");
+    setImportMessage("");
+    try {
+      const response = await fetch(`${api}/integrations/codeforces/contests/import`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ daysAhead: Number(importDaysAhead) }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not import Codeforces contests.");
+      await load();
+      setImportMessage(result.imported
+        ? `Added ${result.imported} Codeforces contest${result.imported === 1 ? "" : "s"} in the selected window${result.alreadyImported ? `; ${result.alreadyImported} already in your calendar` : ""}.`
+        : result.alreadyImported
+          ? "All Codeforces contests in the selected window are already in your calendar."
+          : "No Codeforces contests were found in the selected window.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not import Codeforces contests.");
+    } finally {
+      setImporting(false);
+    }
+  }
+
   const days = useMemo(() => {
     if (view === "week") {
       return Array.from({ length: 7 }, (_, i) => {
@@ -133,6 +161,23 @@ export default function EventsCalendar() {
   return <section className={styles.eventsSection} id="events">
     <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Dates to keep in view</p><h2>Calendar</h2></div><span className={styles.sectionIndex}>06 / EVENTS</span></div>
     {error && <p className={styles.formError} role="alert">{error}</p>}
+    <details className={styles.eventImportDetails}>
+      <summary>Import Codeforces contests</summary>
+      <div className={styles.eventImportRow}>
+        <label>Look ahead
+          <select value={importDaysAhead} onChange={event => setImportDaysAhead(event.target.value)} disabled={importing}>
+            <option value="30">Next 30 days</option>
+            <option value="90">Next 3 months</option>
+            <option value="180">Next 6 months</option>
+            <option value="365">Next 12 months</option>
+          </select>
+        </label>
+        <button className={styles.saveButton} type="button" onClick={() => void importCodeforcesContests()} disabled={importing}>
+          {importing ? "Checking Codeforces…" : "Import contests"}
+        </button>
+        {importMessage && <p className={styles.formNotice} role="status">{importMessage}</p>}
+      </div>
+    </details>
     <div className={styles.eventsLayout}>
       <div className={styles.eventCalendar}>
         <div className={styles.calendarToolbar}>
