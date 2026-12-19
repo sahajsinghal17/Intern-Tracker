@@ -7,8 +7,8 @@ type Track = "CP" | "DSA" | "DL" | "DEV";
 type Unit = { label: string; custom: boolean };
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api";
 
-export default function OutputUnitPicker({ track, value, onChange, name = "outputUnit" }: {
-  track: Track; value: string; onChange: (value: string) => void; name?: string;
+export default function OutputUnitPicker({ track, value, onChange, name = "outputUnit", required = true }: {
+  track: Track; value: string; onChange: (value: string) => void; name?: string; required?: boolean;
 }) {
   const [units, setUnits] = useState<Unit[]>([]);
   const [creating, setCreating] = useState(false);
@@ -51,7 +51,7 @@ export default function OutputUnitPicker({ track, value, onChange, name = "outpu
   return (
     <div className={styles.unitPicker}>
       {!creating ? (
-        <select name={name} required value={value} onChange={(event) => {
+        <select name={name} required={required} value={value} onChange={(event) => {
           if (event.target.value === "__create__") setCreating(true);
           else onChange(event.target.value);
         }}>

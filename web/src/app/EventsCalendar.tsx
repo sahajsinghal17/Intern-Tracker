@@ -50,7 +50,10 @@ export default function EventsCalendar() {
     setEvents((await response.json()).events);
   }, []);
   useEffect(() => {
-    queueMicrotask(() => void load().catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load events.")));
+    const reload=()=>void load().catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load events."));
+    queueMicrotask(reload);
+    window.addEventListener("intern-tracker:events-changed",reload);
+    return ()=>window.removeEventListener("intern-tracker:events-changed",reload);
   }, [load]);
 
   function editEvent(item: CalendarEvent) {

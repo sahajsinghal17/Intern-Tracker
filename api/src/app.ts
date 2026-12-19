@@ -6,6 +6,7 @@ import weeklyReviewsRouter from "./routes/weekly-reviews.js";
 import weeklyGoalsRouter from "./routes/weekly-goals.js";
 import outputUnitsRouter from "./routes/output-units.js";
 import eventsRouter from "./routes/events.js";
+import projectsRouter from "./routes/projects.js";
 
 const app = express();
 const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
@@ -17,6 +18,7 @@ app.use("/api/weekly-reviews", weeklyReviewsRouter);
 app.use("/api/weekly-goals", weeklyGoalsRouter);
 app.use("/api/output-units", outputUnitsRouter);
 app.use("/api/events", eventsRouter);
+app.use("/api/projects", projectsRouter);
 
 app.get("/api/health", (_request, response) => {
   const connected = isDatabaseConnected();

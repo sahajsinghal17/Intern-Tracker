@@ -1059,6 +1059,34 @@
 .eventManageList article strong { flex:1; color:var(--ink-soft); font-size:11px; }
 .eventManageList article button { border:1px solid var(--rule); background:transparent; color:var(--muted); padding:5px 7px; font-size:9px; cursor:pointer; }
 
+.projectsSection { padding:38px 0 44px; border-bottom:1px solid var(--rule); }
+.projectsLayout { display:grid; grid-template-columns:190px minmax(0,1fr); gap:16px; }
+.projectPicker { display:grid; align-content:start; gap:6px; }
+.projectPicker button { padding:10px; border:1px solid var(--rule); background:transparent; color:var(--ink-soft); text-align:left; cursor:pointer; }
+.projectPicker small { display:block; margin-top:4px; color:var(--subtle); font-size:9px; text-transform:capitalize; }
+.projectPicker .projectNew { color:var(--vermilion); }
+.projectPicker .projectSelected { border-color:var(--vermilion); }
+.projectWorkspace { min-width:0; }
+.projectForm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; padding:15px; border:1px solid var(--rule); }
+.projectForm h3 { grid-column:1/-1; margin:0; color:var(--ink-soft); font:18px var(--font-serif); }
+.projectForm label { display:grid; gap:5px; color:var(--muted); font-size:10px; }
+.projectForm input,.projectForm select,.projectForm textarea { width:100%; padding:7px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font:inherit; font-size:11px; }
+.projectMilestone { display:flex; align-items:start; gap:9px; padding:11px 0; border-bottom:1px solid var(--rule); }
+.projectMilestone > div { display:grid; flex:1; gap:4px; min-width:0; }
+.projectMilestone strong { color:var(--ink-soft); font-size:11px; }
+.projectMilestone span,.projectMilestone a { overflow:hidden; color:var(--muted); font-size:9px; text-overflow:ellipsis; }
+.projectMilestone button { border:1px solid var(--rule); background:transparent; color:var(--muted); font-size:9px; padding:5px; cursor:pointer; }
+.projectSessions { margin-top:30px; padding-bottom:28px; }
+.projectSessions h3 { margin-bottom:20px; }
+.projectSessions article { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 20px; margin-top:14px; }
+.projectSessions article a { color:var(--ink-soft); }
+.projectSessions article span { color:var(--muted); }
+.milestonesPanel { margin-top:14px; }
+.projectPickerControl { display:grid; gap:6px; }
+.createProjectRow { display:flex; gap:5px; }
+.createProjectRow input { flex:1; min-width:0; }
+.createProjectRow button { padding:6px 8px; border:1px solid var(--rule); background:transparent; color:var(--ink-soft); font:inherit; font-size:9px; cursor:pointer; }
+
 .reviewForm {
   display: grid;
   gap: 13px;
@@ -1305,6 +1333,7 @@
   .eventsLayout {
     grid-template-columns: 1fr;
   }
+  .projectsLayout,.projectForm { grid-template-columns:1fr; }
 
   .calendarToolbar { align-items:flex-start; flex-direction:column; }
   .calendarDay { min-height:62px; padding:3px; }

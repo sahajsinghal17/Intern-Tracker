@@ -44,6 +44,13 @@ Events for contests, registration dates, coursework, and project milestones appe
 - Event status is upcoming, completed, or cancelled.
 - Show an upcoming list and month/week calendar views. Reminders are deferred.
 
+### Project evidence (0.5)
+
+- Projects track name, description, status, tech stack, repository URL, and demo URL.
+- DEV sessions can optionally link to a project; deleting a project unlinks sessions but preserves their journal entries.
+- Project milestones are calendar events with planned, in-progress, or completed status and up to 20 evidence links.
+- Deleting a project also deletes its milestones; the calendar refreshes immediately.
+
 ## Progress presentation
 
 Mixed weekly goals may combine hours, session counts, and concrete outputs. Historical charts are allowed. The interface will not use progress bars, streaks, scores, or gamified completion indicators.

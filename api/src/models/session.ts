@@ -29,6 +29,7 @@ const sessionSchema = new Schema(
       required: true,
       index: true,
     },
+    projectId: { type: Schema.Types.ObjectId, ref: "Project" },
     track: {
       type: String,
       enum: SESSION_TRACKS,

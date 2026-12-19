@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { LOCAL_OWNER_ID } from "../config/owner.js";
 import { EVENT_STATUSES, EVENT_TYPES, Event } from "../models/event.js";
+import { Project } from "../models/project.js";
 
 const router = Router();
 
@@ -18,7 +19,7 @@ router.get("/", async (_request, response, next) => {
 
 router.post("/", async (request, response, next) => {
   try {
-    const input = normalizeEvent(request.body);
+    const input = await normalizeEvent(request.body);
     if (!input) {
       response.status(400).json({ error: "Check the event type, title, dates, registration deadline, and link." });
       return;
@@ -32,7 +33,7 @@ router.post("/", async (request, response, next) => {
 
 router.put("/:id", async (request, response, next) => {
   try {
-    const input = normalizeEvent(request.body);
+    const input = await normalizeEvent(request.body);
     if (!input) {
       response.status(400).json({ error: "Check the event type, title, dates, registration deadline, and link." });
       return;
@@ -65,7 +66,7 @@ router.delete("/:id", async (request, response, next) => {
   }
 });
 
-function normalizeEvent(raw: unknown) {
+async function normalizeEvent(raw: unknown) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const body = raw as Record<string, unknown>;
   if (!EVENT_TYPES.includes(body.type as (typeof EVENT_TYPES)[number])) return null;
@@ -80,6 +81,20 @@ function normalizeEvent(raw: unknown) {
   if (body.status !== undefined && !EVENT_STATUSES.includes(body.status as (typeof EVENT_STATUSES)[number])) return null;
   if (body.isAllDay !== undefined && typeof body.isAllDay !== "boolean") return null;
   if (typeof body.notes === "string" && body.notes.length > 5000) return null;
+  let projectId;
+  if (body.projectId) {
+    if (body.type !== "project_milestone" || typeof body.projectId !== "string") return null;
+    const project = await Project.findOne({ _id: body.projectId, ownerId: LOCAL_OWNER_ID }).select("_id").lean();
+    if (!project) return null;
+    projectId = project._id;
+  }
+  let evidenceLinks: string[] = [];
+  if (body.evidenceLinks !== undefined) {
+    if (body.type !== "project_milestone" || !Array.isArray(body.evidenceLinks) || body.evidenceLinks.length > 20) return null;
+    if (!body.evidenceLinks.every((item) => typeof item === "string" && item.length <= 2048 && isHttpUrl(item))) return null;
+    evidenceLinks = [...new Set(body.evidenceLinks.map((item: string) => item.trim()).filter(Boolean))];
+  }
+  if (body.milestoneStatus !== undefined && (body.type !== "project_milestone" || !["planned", "in_progress", "completed"].includes(String(body.milestoneStatus)))) return null;
   return {
     type: body.type,
     title: body.title.trim(),
@@ -90,6 +105,7 @@ function normalizeEvent(raw: unknown) {
     link: typeof body.link === "string" ? body.link.trim() : "",
     notes: typeof body.notes === "string" ? body.notes.trim() : "",
     status: body.status ?? "upcoming",
+    ...(projectId ? { projectId, evidenceLinks, milestoneStatus: body.milestoneStatus ?? "planned" } : {}),
   };
 }
 

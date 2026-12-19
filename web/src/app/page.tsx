@@ -4,6 +4,7 @@ import SessionDashboard from "./SessionDashboard";
 import WeeklyReview from "./WeeklyReview";
 import WeeklyGoals from "./WeeklyGoals";
 import EventsCalendar from "./EventsCalendar";
+import ProjectsDashboard from "./ProjectsDashboard";
 
 export default function Home() {
   return (
@@ -117,6 +118,7 @@ export default function Home() {
         <SessionDashboard />
         <WeeklyGoals />
         <EventsCalendar />
+        <ProjectsDashboard />
 
         <div className={styles.lowerGrid}>
           <WeeklyReview />

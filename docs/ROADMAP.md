@@ -47,7 +47,11 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.5 — Project evidence
 
-Organize development projects, milestones, and links to work. Confirm the exact project workflow before implementation.
+**Status: Implemented; final walkthrough pending.** Manage development projects, link DEV sessions, and record project milestones with evidence links. Deleting a project removes its milestones from the calendar and unlinks its sessions while preserving session history.
+
+**Acceptance:** The user can create, edit, and delete projects; record and manage milestones with evidence links; link DEV sessions to projects; and delete a project without losing sessions. Project deletion removes milestones and unlinks sessions immediately in the calendar and project views.
+
+**Verification:** Automated project lifecycle API test plus a manual UI walkthrough of project CRUD, milestone CRUD, session linking, and deletion behavior.
 
 ## 0.6 — Connections
 

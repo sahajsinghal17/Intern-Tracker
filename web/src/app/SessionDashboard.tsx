@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import styles from "./page.module.css";
 import OutputUnitPicker from "./OutputUnitPicker";
+import ProjectPicker from "./ProjectPicker";
 
 type TrackCode = "CP" | "DSA" | "DL" | "DEV";
 
@@ -18,6 +19,7 @@ type SessionRecord = {
   details?: Record<string, string>;
   outputQuantity?: number;
   outputUnit?: string;
+  projectId?: string;
 };
 
 type TrackTotal = { sessions: number; minutes: number };
@@ -82,7 +84,7 @@ function formatDetails(details?: Record<string, string>) {
 function TrackDetailsFields({ track, details = {} }: { track: TrackCode; details?: Record<string, string> }) {
   return (
     <div className={styles.detailsGrid}>
-      {trackDetailFields[track].map((field) => (
+      {trackDetailFields[track].filter((field) => !(track === "DEV" && field.name === "projectName")).map((field) => (
         <label className={styles.formField} key={field.name}>
           <span>{field.label} <small>optional</small></span>
           {"options" in field ? (
@@ -128,6 +130,7 @@ export default function SessionDashboard() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTrack, setEditingTrack] = useState<TrackCode>("CP");
   const [editingOutputUnit, setEditingOutputUnit] = useState("");
+  const [projectId, setProjectId] = useState("");
   const [changeError, setChangeError] = useState("");
   const [changing, setChanging] = useState(false);
 
@@ -174,6 +177,7 @@ export default function SessionDashboard() {
       notes: String(formData.get("notes") ?? ""),
       outputQuantity: formData.get("outputQuantity") ? Number(formData.get("outputQuantity")) : undefined,
       outputUnit: String(formData.get("outputUnit") ?? ""),
+      projectId: track === "DEV" ? String(formData.get("projectId") ?? "") : undefined,
       details: readTrackDetails(formData, track),
     };
 
@@ -219,6 +223,7 @@ export default function SessionDashboard() {
           notes: values.get("notes"),
           outputQuantity: values.get("outputQuantity") ? Number(values.get("outputQuantity")) : undefined,
           outputUnit: values.get("outputUnit"),
+          projectId: editedTrack === "DEV" ? String(values.get("projectId") ?? "") : undefined,
           details: readTrackDetails(values, editedTrack),
         }),
       });
@@ -265,6 +270,7 @@ export default function SessionDashboard() {
                 {tracks.map((item) => <option key={item.code} value={item.code}>{item.code} · {item.name}</option>)}
               </select>
             </label>
+            {track === "DEV" && <label className={styles.formField}><span>Project <small>optional</small></span><ProjectPicker value={projectId} onChange={setProjectId} /></label>}
             <div className={styles.formFieldWide}>
               <TrackDetailsFields track={track} />
             </div>
@@ -294,7 +300,7 @@ export default function SessionDashboard() {
             </label>
             <label className={styles.formField}>
               <span>Output unit <small>optional</small></span>
-              <OutputUnitPicker track={track} value={outputUnit} onChange={setOutputUnit} />
+              <OutputUnitPicker track={track} value={outputUnit} onChange={setOutputUnit} required={false} />
             </label>
             <label className={`${styles.formField} ${styles.formFieldWide}`}>
               <span>Notes <small>optional</small></span>
@@ -396,14 +402,16 @@ export default function SessionDashboard() {
                 {editingId === session._id ? (
                   <form className={styles.inlineEdit} onSubmit={(event) => void handleEdit(event, session._id)}>
                     <label>Track<select name="track" value={editingTrack} onChange={(event) => { setEditingTrack(event.target.value as TrackCode); setEditingOutputUnit(""); }}>{tracks.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}</select></label>
+                    {editingTrack === "DEV" && <label>Project<ProjectPicker value={projectId} onChange={setProjectId} /></label>}
                     <label>What you worked on<input name="title" required maxLength={160} defaultValue={session.title} /></label>
                     <label>Minutes<input name="durationMinutes" type="number" required min={1} max={1440} defaultValue={session.durationMinutes} /></label>
                     <label>Date<input name="date" type="date" required defaultValue={new Date(new Date(session.occurredAt).getTime() - new Date(session.occurredAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10)} /></label>
                     <label>Link<input name="link" type="url" required defaultValue={session.link} /></label>
                     <label>Result<input name="result" defaultValue={session.result ?? ""} /></label>
                     <label>Output quantity<input name="outputQuantity" type="number" min={1} max={100000} step={1} defaultValue={session.outputQuantity ?? ""} /></label>
-                    <label>Output unit<OutputUnitPicker track={editingTrack} value={editingOutputUnit} onChange={setEditingOutputUnit} /></label>
+                    <label>Output unit<OutputUnitPicker track={editingTrack} value={editingOutputUnit} onChange={setEditingOutputUnit} required={false} /></label>
                     <label className={styles.editWide}>Notes<textarea name="notes" rows={2} defaultValue={session.notes ?? ""} /></label>
+                    <input type="hidden" name="details.projectName" value={session.details?.projectName ?? ""} readOnly />
                     <div className={styles.editWide}><TrackDetailsFields key={editingTrack} track={editingTrack} details={session.details} /></div>
                     <div className={styles.editActions}>
                       <button type="submit" disabled={changing}>{changing ? "Saving…" : "Save changes"}</button>
@@ -418,7 +426,7 @@ export default function SessionDashboard() {
                     </div>
                     <span className={styles.sessionDuration}>{session.durationMinutes} min</span>
                     <div className={styles.sessionActions}>
-                      <button type="button" onClick={() => { setChangeError(""); setEditingTrack(session.track); setEditingOutputUnit(session.outputUnit ?? ""); setEditingId(session._id); }}>Edit</button>
+                      <button type="button" onClick={() => { setChangeError(""); setEditingTrack(session.track); setEditingOutputUnit(session.outputUnit ?? ""); setProjectId(session.projectId??""); setEditingId(session._id); }}>Edit</button>
                       <button type="button" onClick={() => void handleDelete(session._id)}>Delete</button>
                     </div>
                   </>
