@@ -1,9 +1,9 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "./page.module.css";
-import OutputUnitPicker from "./OutputUnitPicker";
-import ProjectPicker from "./ProjectPicker";
+import styles from "../../app/page.module.css";
+import OutputUnitPicker from "../shared/OutputUnitPicker";
+import ProjectPicker from "../projects/ProjectPicker";
 
 type TrackCode = "CP" | "DSA" | "DL" | "DEV";
 
@@ -116,7 +116,7 @@ function notifySessionsChanged() {
   window.dispatchEvent(new Event("intern-tracker:sessions-changed"));
 }
 
-export default function SessionDashboard() {
+export default function SessionDashboard({ logOnly = false }: { logOnly?: boolean }) {
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [date, setDate] = useState(localDateInputValue);
@@ -135,6 +135,10 @@ export default function SessionDashboard() {
   const [changing, setChanging] = useState(false);
 
   const refresh = useCallback(async () => {
+    if (logOnly) {
+      setLoading(false);
+      return;
+    }
     setLoadError("");
     try {
       const [sessionsResponse, summaryResponse] = await Promise.all([
@@ -152,7 +156,7 @@ export default function SessionDashboard() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [logOnly]);
 
   useEffect(() => {
     queueMicrotask(() => void refresh());
@@ -318,6 +322,7 @@ export default function SessionDashboard() {
         </form>
       </section>
 
+      {!logOnly && <>
       <section className={styles.weekSection} aria-labelledby="week-title">
         <div className={styles.sectionHeading}>
           <div>
@@ -437,6 +442,7 @@ export default function SessionDashboard() {
           </>
         )}
       </section>
+      </>}
     </>
   );
 }

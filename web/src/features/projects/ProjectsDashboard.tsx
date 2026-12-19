@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "./page.module.css";
+import styles from "../../app/page.module.css";
 
 type Project = { _id: string; name: string; description: string; status: "active" | "paused" | "completed"; techStack: string[]; repositoryUrl: string; demoUrl: string };
 type Milestone = { _id: string; title: string; startAt: string; milestoneStatus: "planned" | "in_progress" | "completed"; evidenceLinks: string[]; link?: string; notes?: string };

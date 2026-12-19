@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import styles from "./page.module.css";
+import styles from "../../app/page.module.css";
 
 type EventType = "contest" | "coursework" | "project_milestone";
 type Status = "upcoming" | "completed" | "cancelled";

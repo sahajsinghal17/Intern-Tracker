@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import styles from "./page.module.css";
+import styles from "../../app/page.module.css";
 
 type Project = { _id: string; name: string; status: string };
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api";

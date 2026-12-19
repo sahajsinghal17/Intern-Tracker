@@ -1034,6 +1034,43 @@
 .connectedItems time { color:var(--vermilion); font-size:9px; }
 .connectedItems a { color:var(--ink-soft); font-size:12px; }
 .connectedItems span { color:var(--subtle); font-size:10px; }
+.dashboardHome { max-width:1120px; margin:0 auto; padding:32px 0 48px; }
+.homeWelcome { display:flex; justify-content:space-between; align-items:end; gap:28px; padding:30px 0 38px; border-bottom:1px solid var(--rule); }
+.homeWelcome h1 { margin:8px 0 0; font:clamp(48px,7vw,82px)/0.94 var(--font-serif); letter-spacing:-0.055em; }
+.homeWelcome h1 em { color:var(--vermilion); font-weight:400; }
+.homeWeekSummary { min-width:220px; padding:14px 18px; border-left:2px solid var(--vermilion); }
+.homeWeekSummary span,.homeWeekSummary p { color:var(--muted); font-size:11px; }
+.homeWeekSummary strong { display:block; margin:4px 0; font:30px var(--font-serif); }
+.homeWeekSummary p { margin:0; }
+.homeSection { padding:28px 0; border-bottom:1px solid var(--rule); }
+.homeSection > .sectionHeading a { color:var(--muted); font-size:11px; }
+.homeGoalList { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+.homeGoalList article { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid var(--rule); background:var(--track-background); }
+.homeGoalList article > span { color:var(--vermilion); font:12px var(--font-mono); }
+.homeGoalList article div { display:grid; gap:3px; }
+.homeGoalList strong { color:var(--ink-soft); font:16px var(--font-serif); }
+.homeGoalList small { color:var(--muted); font-size:10px; }
+.homeTrackGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.homeTrackCard { padding:15px; border:1px solid var(--rule); background:var(--track-background); }
+.homeTrackCard > span { font:11px var(--font-mono); }
+.homeTrackCard h3 { min-height:42px; margin:12px 0 8px; color:var(--ink-soft); font:18px var(--font-serif); }
+.homeTrackCard p { margin:0; color:var(--muted); font-size:10px; }
+.homeRecentList { margin:0; padding:0; list-style:none; }
+.homeRecentList li { display:grid; grid-template-columns:48px minmax(0,1fr) auto 58px; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--rule); }
+.homeRecentList li > span:first-child { font:10px var(--font-mono); }
+.homeRecentList a { overflow:hidden; color:var(--ink-soft); text-overflow:ellipsis; white-space:nowrap; }
+.homeRecentList time,.homeRecentList li > span:last-child { color:var(--muted); font-size:10px; }
+.homeEventList { margin:0; padding:0; list-style:none; }
+.homeEventList li { display:grid; grid-template-columns:130px minmax(0,1fr) auto; align-items:center; gap:14px; padding:13px 0; border-top:1px solid var(--rule); }
+.homeEventList time { color:var(--vermilion); font:11px var(--font-mono); }
+.homeEventList li div { display:grid; gap:4px; }
+.homeEventList strong { color:var(--ink-soft); font:17px var(--font-serif); }
+.homeEventList li div span,.homeEventList a { color:var(--muted); font-size:10px; text-transform:capitalize; }
+.homeEventList a { white-space:nowrap; }
+.homeActions { display:flex; flex-wrap:wrap; gap:10px; padding-top:26px; }
+.homeActions a { display:flex; justify-content:space-between; gap:24px; min-width:180px; padding:13px 15px; border:1px solid var(--rule); color:var(--ink-soft); text-decoration:none; font-size:12px; }
+.homeActions a:hover { border-color:var(--vermilion); }
+.homeActions span { color:var(--vermilion); }
 .eventImportDetails { margin:0 0 16px; padding:12px 14px; border:1px solid var(--rule); background:var(--track-background); }
 .eventImportDetails summary { color:var(--ink-soft); font:16px var(--font-serif); cursor:pointer; }
 .eventImportRow { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin:12px 0 0; }
@@ -1254,12 +1291,20 @@
   .connectedGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .homeTrackGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
 @media (max-width: 760px) {
   .connectedGrid {
     grid-template-columns: 1fr;
   }
+  .homeWelcome { align-items:flex-start; flex-direction:column; }
+  .homeWeekSummary { width:100%; }
+  .homeTrackGrid { grid-template-columns:1fr 1fr; }
+  .homeRecentList li { grid-template-columns:38px minmax(0,1fr) auto; }
+  .homeRecentList li > span:last-child { display:none; }
+  .homeEventList li { grid-template-columns:76px minmax(0,1fr); gap:8px; }
+  .homeEventList a { grid-column:2; }
 
   .pageShell {
     display: block;

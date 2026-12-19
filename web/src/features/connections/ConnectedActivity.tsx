@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./page.module.css";
+import styles from "../../app/page.module.css";
 
 type Provider = "github" | "codeforces" | "leetcode";
 type ActivityItem = { id: string; title: string; detail: string; date: string; url: string };

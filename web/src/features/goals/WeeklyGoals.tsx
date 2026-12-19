@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import styles from "./page.module.css";
-import OutputUnitPicker from "./OutputUnitPicker";
+import styles from "../../app/page.module.css";
+import OutputUnitPicker from "../shared/OutputUnitPicker";
 
 type Track = "CP" | "DSA" | "DL" | "DEV";
 type Metric = "minutes" | "sessions" | "output";

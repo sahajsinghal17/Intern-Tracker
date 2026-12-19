@@ -11,6 +11,7 @@
 ## Current implementation
 
 - web/ contains the Next.js App Router dashboard with a persistent dark/light theme preference.
+- The shared workspace layout lives in `web/src/app/(workspace)/`; `/` is the weekly home, with separate `/log`, `/calendar`, `/projects`, and `/goals` routes. The home fetches the existing summary, session, weekly-goal, and event APIs. `/log` renders only the session form.
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
 - The dashboard uses a focused Client Component for the session form and live data; the surrounding page remains a Server Component.
 - The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
@@ -21,9 +22,26 @@
 - 0.3 adds weekly goal CRUD/current actuals, weekly activity history, and a per-track output-unit catalogue shared by sessions and goals.
 - compose.yaml defines a MongoDB container bound to 127.0.0.1:27017 with a version-specific named volume. Docker Desktop must be running before the database can start.
 
-## Planned application structure
+## Web folder structure
 
-The current web app is a single long dashboard. The next redesign will introduce focused App Router pages while preserving the API and data model. The home route will summarize this week's activity, goals, tracks, and recent sessions; separate routes will handle session logging, the calendar, and projects. The folder cleanup will happen incrementally alongside those routes, grouping web UI by feature and API code by domain. Connections and weekly review are deferred from the planned primary flow.
+The web app keeps route entry points small under `web/src/app` and places feature UI under `web/src/features`:
+
+```text
+web/src/
+  app/                 # route pages, shared layout, global styles
+  features/
+    calendar/
+    connections/       # retained but not in the active navigation
+    dashboard/
+    goals/
+    navigation/
+    projects/
+    reviews/           # retained but not in the active navigation
+    sessions/
+    shared/            # form controls used by multiple features
+```
+
+The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those feature boundaries and avoid moving files without a route or ownership benefit. Connections and weekly review are deferred from the active page flow.
 
 ## Request and storage flow
 

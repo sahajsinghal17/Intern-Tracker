@@ -35,15 +35,15 @@ These fields are optional and appear based on the selected track:
 
 ### Planned multi-page experience
 
-The app will move from one long dashboard to a small set of focused pages. The home page will show this week's activity so far, weekly goals, preparation tracks, and recent activity. Clear actions will lead to logging a session, opening the calendar, or managing projects. The sidebar will navigate between pages and reflect the page currently open.
+The app will move from one long dashboard to a small set of focused pages. The home page will show this week's activity so far, weekly goals, preparation tracks, recent activity, and events today or within the next seven days. Clear actions will lead to logging a session, opening the calendar, managing projects, and opening weekly goals. The session logging page will contain only the session form. The sidebar will navigate between pages and reflect the page currently open.
 
 Connections and weekly review are not part of the planned primary experience. Their current implementations remain in the codebase until the redesign reaches those areas; do not expand them as product features in the meantime.
 
 The redesign will be implemented in small steps, keeping the app usable after each step. Folder reorganization will follow the same incremental approach, grouping web code by feature and keeping the separate API organized by domain.
 
-### Current experience before the redesign
+### Current route phase
 
-The current dashboard contains the existing journal, goals, calendar, projects, connected activity, and weekly review features. These remain available in the baseline version while the new page structure is introduced.
+The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, calendar, projects, and goal management have separate routes. Connections and Weekly review are no longer part of the active page flow; their older components remain in the repository until the folder cleanup phase.
 
 Events for contests, registration dates, coursework, and project milestones appear in the calendar and dashboard from 0.4. Actual company application tracking and interview pipelines are out of scope for now.
 
