@@ -12,8 +12,9 @@
 
 - web/ contains the Next.js App Router dashboard with a persistent dark/light theme preference.
 - The shared workspace layout lives in `web/src/app/(workspace)/`; `/` is the weekly home, with separate `/log`, `/activity`, `/calendar`, `/projects`, and `/goals` routes. The home fetches the existing summary, session, weekly-goal, and event APIs. `/log` renders only the session form; `/activity` retains session edit and delete controls.
+- The goals feature combines recurring goals, historical charts, plain-language per-track time/session comparisons, recorded output comparisons, and the weekly notes list/editor. The 0.7 comparison uses the latest and preceding four-week periods; the list shows the five latest saved notes.
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
-- The dashboard uses a focused Client Component for the session form and live data; the surrounding page remains a Server Component.
+- Route pages compose focused Client Components for live data and interactions; shared page framing and route entry points remain in the App Router.
 - The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
 - The events feature adds GET/POST /api/events and PUT/DELETE /api/events/:id, with local-owner filtering.
 - 0.5 adds project CRUD and project detail APIs. Projects link to DEV sessions and project milestone events; deleting a project unlinks sessions and deletes its milestone events.
@@ -30,17 +31,17 @@ web/src/
   app/                 # route pages, shared layout, global styles
   features/
     calendar/
-    connections/       # retained but not in the active navigation
+    connections/       # experimental code, not in active navigation
     dashboard/
     goals/
     navigation/
     projects/
-    reviews/           # retained but not in the active navigation
+    reviews/           # weekly notes used by the goals page
     sessions/
     shared/            # form controls used by multiple features
 ```
 
-The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those boundaries and avoid moving files without a route or ownership benefit. External Connections are outside the product plan. Weekly review remains planned for integration with the goals experience in 0.7 and 0.8.
+The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those boundaries and avoid moving files without a route or ownership benefit. External Connections are outside the product plan. Weekly notes are part of the goals experience; optional AI-assisted review remains planned for 0.8.
 
 ## Request and storage flow
 
@@ -79,22 +80,35 @@ Implemented:
 - DELETE /api/sessions/:id: delete a session belonging to the local owner.
 - GET /api/summary: return current-week totals and totals per track. The local API process timezone defines the start of the week.
 - GET and PUT /api/weekly-reviews/:weekStart: load or save the owner's reflection for a Monday start date.
+- GET /api/weekly-reviews: return the five newest saved reflections for the goals-page notes list.
 - GET/POST /api/weekly-goals: list goals with current actuals or create a recurring target; PUT/DELETE /api/weekly-goals/:id update or remove it.
 - GET /api/weekly-goals/history?weeks=4|12|26: weekly time and session totals by track.
 - GET/POST /api/output-units: list standard plus owner-created track units, or add a custom unit shared by session and goal forms.
 - GET/POST /api/events: list or create contests, coursework deadlines, and project milestones.
 - PUT/DELETE /api/events/:id: edit or remove a local event.
-- POST /api/integrations/codeforces/contests/import: import upcoming public Codeforces contests within the requested `daysAhead` window (1–365 days), skipping previously imported contest IDs.
+- DELETE /api/events: remove all events for the local owner; the calendar confirms the count and any included project milestones first.
+- GET/POST /api/projects: list or create projects. GET /api/projects/:id returns project details with linked sessions and milestones; PUT/DELETE /api/projects/:id updates or removes a project.
+- GET/POST /api/integrations/codeforces/contests/import: import upcoming public Codeforces contests within the requested `daysAhead` window (1–365 days), skipping previously imported contest IDs.
 - GET /api/integrations/activity?provider=github|codeforces|leetcode&username=...: look up recent public account activity. This endpoint does not write to MongoDB.
-
-Still planned for 0.1:
-
 
 Invalid session input returns a client error with a short explanation. Edit and delete return not found when the session is missing or does not belong to the local owner.
 
 ## Local ownership and future accounts
 
-The local server supplies one fixed owner identifier in 0.1. Every user-owned record carries ownerId. Before online access or multiple accounts are added, the API must derive ownership from authenticated identity rather than accepting an owner from the browser.
+The local server supplies one fixed owner identifier (`local-owner`). Every user-owned record carries `ownerId`; route handlers apply it when reading and writing records. Before online access, the API must derive ownership from a verified authenticated identity rather than accepting an owner from the browser. Data migration must also assign the existing local owner's records to the chosen account identity.
+
+## Online readiness
+
+The current project is configured for local development and is not ready to expose to the internet:
+
+- `api/src/server.ts` listens on `127.0.0.1`; `compose.yaml` binds MongoDB to `127.0.0.1:27017`. These local binds must be replaced or adapted for the selected hosting environment without making the database publicly reachable.
+- `api/.env.example` currently supplies a local MongoDB URI, API port, and one web origin. Web features accept `NEXT_PUBLIC_API_URL`, defaulting to the local API URL. Production values need to be supplied by the hosting environment, with credentials stored as host-managed secrets rather than committed files.
+- CORS currently allows one local web origin. Production web/API origins and any credentialed authentication requests need a deliberate policy.
+- There is no sign-in, session verification, or account recovery. The fixed local owner is not a security boundary; authentication and server-side authorization are prerequisites to remote access.
+- The local MongoDB named volume is the only current persistence setup. A migration needs an explicit export/import plan, a validation check against expected record counts and ownership, and tested backup restoration before the original data is retired.
+- Production readiness also requires HTTPS, environment separation, database access controls and encrypted connections where supported, operational error visibility, and a recovery plan. Provider choice and single-user versus multi-user access remain open decisions.
+
+For the next discussion, decide in this order: who needs access; whether it is one private user or multiple accounts; authentication and account recovery expectations; hosting shape for Next.js and Express; managed MongoDB option; and how local data will be moved, backed up, and restored. These are planning items, not an approved provider choice or implementation plan.
 
 ## Design constraint
 

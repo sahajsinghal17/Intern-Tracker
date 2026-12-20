@@ -25,9 +25,6 @@
 
 ## Open before the relevant milestone
 
-- Confirm exact track-specific fields before 0.2.
-- Decide event reminder behavior before 0.4.
-- Confirm project evidence workflow before 0.5.
 - Decide whether to remove the unused experimental account activity UI/API code during a later cleanup.
 - Compare hosted and local language model options for the 0.8 weekly review.
-- Decide deployment and authentication scope before online access.
+- Before any online access, decide the intended audience (private single user or multiple accounts), authentication and account recovery, web/API/database hosting, production configuration, local data migration, and backup/restore approach. The current loopback API and fixed `local-owner` must not be treated as production access controls. See [Online readiness](ARCHITECTURE.md#online-readiness).

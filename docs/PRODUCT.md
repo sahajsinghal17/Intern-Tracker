@@ -6,7 +6,7 @@ Keep preparation activity for internship season in one place, make it easy to re
 
 ## Audience and initial boundary
 
-The first user is the project owner. The product is a preparation journal, not a job application tracker. External account activity connections are not part of the planned product. Online access and AI assistance remain out of the current scope.
+The first user is the project owner. The product is a preparation journal, not a job application tracker. External account activity connections are not part of the planned product. The app currently runs locally; the next planning discussion will decide whether online access belongs in the product and what would need to change first. AI assistance remains a later, optional capability.
 
 ## Core session record
 
@@ -37,13 +37,15 @@ These fields are optional and appear based on the selected track:
 
 The app uses a set of focused pages. The home page shows this week's activity so far, weekly goals, preparation tracks, recent activity, and events today or within the next seven days. Clear actions lead to logging a session, opening the calendar, managing projects, and opening weekly goals. The session logging page contains only the session form; full session history and edit/delete controls live on the activity page. The sidebar navigates between pages and highlights the current page.
 
-External account Connections are not part of the planned product. Weekly review remains planned and will grow within the goals experience in 0.7 and 0.8.
+External account Connections are not part of the planned product. Weekly notes are integrated into the goals page: show the five latest saved notes and offer an explicit action to create or edit a note. The manual note list and activity comparisons are part of 0.7; optional AI-assisted review is planned for 0.8.
+
+In 0.7, insights compare recent and prior four-week periods by track for recorded time and session count. Output quantities are compared only for the same track and matching unit; unlike units stay separate.
 
 The redesign was implemented in small steps, keeping the app usable after each step. Web UI is grouped by feature, and the separate API remains organized into configuration, models, and routes.
 
 ### Current route phase
 
-The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, full activity history, calendar, projects, and goal management have separate routes. Weekly review is not on a separate route yet; it is planned as part of the goals experience. External Connections are out of scope.
+The home page summarizes the week, goals, tracks, recent activity, and near-term events, with direct actions for logging, the calendar, projects, and goals. Logging, full activity history, calendar, projects, and goal management have separate routes. The goals page includes weekly reflection and saved-activity insights. External Connections are out of scope.
 
 Events for contests, registration dates, coursework, and project milestones appear in the calendar and dashboard from 0.4. Actual company application tracking and interview pipelines are out of scope for now.
 
@@ -53,6 +55,7 @@ Events for contests, registration dates, coursework, and project milestones appe
 - Events are all-day by default. Users may switch to timed events; end date/time is optional.
 - Event status is upcoming, completed, or cancelled.
 - Show an upcoming list and month/week calendar views. Reminders are deferred.
+- Allow deleting all calendar events after a confirmation that identifies any included project milestones.
 
 ### Project evidence (0.5)
 
@@ -86,3 +89,7 @@ A print-inspired training journal with editorial headings, compact statistics, a
 ## AI direction
 
 AI is a later, optional review aid. The user can write reflections manually and may request an editable AI draft. Charts should be grounded in recorded data; AI may help interpret or propose views of that data.
+
+## Online access discussion
+
+Online access is not implemented or approved yet. Before exposing the app outside the local machine, decide who can use it, how sign-in and account recovery work, which hosting and database services fit, how local records move to the hosted database, and how backups can be restored. The current fixed local owner and localhost-only services are development choices, not an online privacy boundary. See the [architecture preparation notes](ARCHITECTURE.md#online-readiness).

@@ -53,6 +53,15 @@ router.put("/:id", async (request, response, next) => {
   }
 });
 
+router.delete("/", async (_request, response, next) => {
+  try {
+    const result = await Event.deleteMany({ ownerId: LOCAL_OWNER_ID });
+    response.json({ deleted: result.deletedCount });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.delete("/:id", async (request, response, next) => {
   try {
     const event = await Event.findOneAndDelete({ _id: request.params.id, ownerId: LOCAL_OWNER_ID });

@@ -3,18 +3,22 @@
 import { useCallback, useEffect, useState } from "react";
 import styles from "../../app/page.module.css";
 import OutputUnitPicker from "../shared/OutputUnitPicker";
+import WeeklyReview from "../reviews/WeeklyReview";
 
 type Track = "CP" | "DSA" | "DL" | "DEV";
 type Metric = "minutes" | "sessions" | "output";
 type Goal = { _id: string; track: Track; metric: Metric; target: number; outputUnit: string; actual: number };
-type Week = { weekStart: string; byTrack: Record<Track, { minutes: number; sessions: number }> };
+type OutputTotal = { unit: string; quantity: number };
+type Week = { weekStart: string; byTrack: Record<Track, { minutes: number; sessions: number }>; outputsByTrack?: Record<Track, OutputTotal[]> };
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api";
 const trackNames: Track[] = ["CP", "DSA", "DL", "DEV"];
+const trackLabels: Record<Track, string> = { CP: "Competitive programming", DSA: "Data structures & algorithms", DL: "Deep learning", DEV: "Development" };
 const colors: Record<Track, string> = { CP: "#ee806d", DSA: "#8baee4", DL: "#9eb18c", DEV: "#d3b16f" };
 
 export default function WeeklyGoals() {
   const [goals, setGoals] = useState<Goal[]>([]);
   const [weeks, setWeeks] = useState<Week[]>([]);
+  const [insightWeeks, setInsightWeeks] = useState<Week[]>([]);
   const [range, setRange] = useState(12);
   const [track, setTrack] = useState<Track>("CP");
   const [metric, setMetric] = useState<Metric>("minutes");
@@ -29,9 +33,14 @@ export default function WeeklyGoals() {
     setGoals((await response.json()).goals);
   }, []);
   const loadHistory = useCallback(async (count: number) => {
-    const response = await fetch(`${api}/weekly-goals/history?weeks=${count}`);
-    if (!response.ok) throw new Error("Could not load activity history.");
-    setWeeks((await response.json()).weeks);
+    const responses = await Promise.all([
+      fetch(`${api}/weekly-goals/history?weeks=${count}`),
+      count === 12 ? Promise.resolve(null) : fetch(`${api}/weekly-goals/history?weeks=12`),
+    ]);
+    if (!responses[0].ok || (responses[1] && !responses[1].ok)) throw new Error("Could not load activity history.");
+    const chartData = await responses[0].json();
+    setWeeks(chartData.weeks);
+    setInsightWeeks(responses[1] ? (await responses[1].json()).weeks : chartData.weeks);
   }, []);
   useEffect(() => {
     const reload = () => {
@@ -97,6 +106,35 @@ export default function WeeklyGoals() {
     );
   };
 
+  const completedWeeks = insightWeeks.slice(0, -1);
+  const recentFour = completedWeeks.slice(-4);
+  const previousFour = completedWeeks.slice(-8, -4);
+  const sumMinutes = (period: Week[]) => period.reduce((sum, week) =>
+    sum + trackNames.reduce((trackSum, code) => trackSum + (week.byTrack[code]?.minutes ?? 0), 0), 0);
+  const recentMinutes = sumMinutes(recentFour);
+  const previousMinutes = sumMinutes(previousFour);
+  const trackComparisons = trackNames.map((code) => {
+    const recent = recentFour.reduce((sum, week) => sum + (week.byTrack[code]?.minutes ?? 0), 0);
+    const previous = previousFour.reduce((sum, week) => sum + (week.byTrack[code]?.minutes ?? 0), 0);
+    const recentSessions = recentFour.reduce((sum, week) => sum + (week.byTrack[code]?.sessions ?? 0), 0);
+    const previousSessions = previousFour.reduce((sum, week) => sum + (week.byTrack[code]?.sessions ?? 0), 0);
+    return { code, recent, previous, recentSessions, previousSessions };
+  }).filter((item) => item.recent > 0 || item.previous > 0);
+  const outputComparisons = trackNames.flatMap((code) => {
+    const units = new Map<string, string>();
+    for (const week of [...previousFour, ...recentFour]) {
+      for (const output of week.outputsByTrack?.[code] ?? []) units.set(output.unit.toLocaleLowerCase(), output.unit);
+    }
+    return Array.from(units, ([key, unit]) => {
+      const sumOutput = (period: Week[]) => period.reduce((sum, week) =>
+        sum + (week.outputsByTrack?.[code] ?? []).filter((output) => output.unit.toLocaleLowerCase() === key).reduce((quantity, output) => quantity + output.quantity, 0), 0);
+      return { code, unit, recent: sumOutput(recentFour), previous: sumOutput(previousFour) };
+    }).filter((item) => item.recent > 0 || item.previous > 0);
+  }).sort((a, b) => (b.recent + b.previous) - (a.recent + a.previous));
+  const formatMinutes = (minutes: number) => minutes >= 60
+    ? `${Math.floor(minutes / 60)} hr${Math.floor(minutes / 60) === 1 ? "" : "s"}${minutes % 60 ? ` ${minutes % 60} min` : ""}`
+    : `${minutes} min`;
+
   return <section className={styles.goalsSection} id="goals">
     <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Targets that fit your week</p><h2>Weekly goals</h2></div><span className={styles.sectionIndex}>05 / INTENTION</span></div>
     {error && <p className={styles.formError} role="alert">{error}</p>}
@@ -117,5 +155,19 @@ export default function WeeklyGoals() {
     <div className={styles.historyHeading}><div><p className={styles.eyebrow}>A longer view</p><h2>Activity history</h2></div><div className={styles.rangeButtons}>{[4,12,26].map(n=><button key={n} aria-pressed={range===n} onClick={()=>setRange(n)}>{n} weeks</button>)}</div></div>
     <div className={styles.chartLegend}>{trackNames.map(t=><span key={t}><i style={{backgroundColor:colors[t]}} />{t}</span>)}</div>
     <div className={styles.chartGrid}><article><h3>Time per week · minutes</h3>{chart("minutes")}</article><article><h3>Sessions per week</h3>{chart("sessions")}</article></div>
+    <section className={styles.insightsSection} aria-labelledby="insights-title">
+      <div className={styles.historyHeading}><div><p className={styles.eyebrow}>Saved activity, summarized</p><h2 id="insights-title">What the last four complete weeks show</h2></div></div>
+      {previousFour.length < 4 || recentFour.length < 4 ? <p className={styles.formNotice}>More complete weeks of saved activity will make comparisons available here.</p> : recentMinutes === 0 && previousMinutes === 0 ? <p className={styles.formNotice}>There is no saved activity in these two four-week periods to compare yet.</p> : <ul className={styles.insightList}>
+        <li>The periods cover the latest four complete weeks and the four weeks before them.</li>
+        {trackComparisons.map((item) => <li key={item.code}><strong>{trackLabels[item.code]}:</strong> {item.recent === item.previous ? `time stayed at ${formatMinutes(item.recent)}` : `time ${item.recent > item.previous ? "increased" : "decreased"} from ${formatMinutes(item.previous)} to ${formatMinutes(item.recent)}`}; {item.recentSessions === item.previousSessions ? `session count stayed at ${item.recentSessions}` : `sessions changed from ${item.previousSessions} to ${item.recentSessions}`}.</li>)}
+      </ul>}
+      {previousFour.length >= 4 && recentFour.length >= 4 && outputComparisons.length > 0 && <>
+        <h3 className={styles.insightSubheading}>Recorded outputs</h3>
+        <ul className={styles.insightList}>
+          {outputComparisons.map((item) => <li key={`${item.code}-${item.unit}`}><strong>{item.code} · {item.unit}:</strong> {item.recent === item.previous ? `${item.recent} in each period` : `${item.previous} before and ${item.recent} in the latest four weeks`}.</li>)}
+        </ul>
+      </>}
+    </section>
+    <WeeklyReview />
   </section>;
 }

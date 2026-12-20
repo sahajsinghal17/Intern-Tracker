@@ -933,6 +933,17 @@
   border: 1px solid var(--review-border);
   background: var(--review-background);
 }
+.reviewHeading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.reviewHeading h2 { margin:0; }
+.reviewNoteList { display:grid; gap:12px; margin-top:18px; }
+.reviewNoteCard { padding:14px; border:1px solid var(--review-rule); background:rgba(0,0,0,.04); }
+.reviewNoteHeading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+.reviewNoteHeading h3 { margin:0; color:var(--review-ink); font:17px var(--font-serif); }
+.reviewNoteHeading button,.reviewCancel { border:1px solid var(--review-rule); background:transparent; color:var(--review-muted); padding:7px 10px; font-size:10px; cursor:pointer; }
+.reviewNoteCard p { margin:9px 0 0; color:var(--review-ink); font-size:11px; line-height:1.6; white-space:pre-wrap; }
+.reviewNoteCard p strong { display:block; margin-bottom:2px; color:var(--review-muted); font:9px var(--font-mono); text-transform:uppercase; letter-spacing:.06em; }
+.reviewForm h3 { margin:0; color:var(--review-ink); font:18px var(--font-serif); }
+.reviewSaveRow .reviewCancel { flex:0 0 auto; }
 
 .goalsSection {
   padding: 38px 0 44px;
@@ -1017,6 +1028,10 @@
 .chartLegend { margin-top:14px; }
 .chartLegend span { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:9px; }
 .chartLegend i { width:7px; height:7px; border-radius:50%; }
+.insightsSection { margin-top:24px; padding:16px; border:1px solid var(--rule); background:var(--track-background); }
+.insightsSection .historyHeading { margin:0; }
+.insightList { display:grid; gap:10px; margin:12px 0 0; padding-left:18px; color:var(--ink-soft); font-size:12px; line-height:1.6; }
+.insightSubheading { margin:18px 0 0; color:var(--ink-soft); font:16px var(--font-serif); }
 .historySvg { width:100%; overflow:visible; }
 .historySvg text { fill:var(--subtle); font:9px var(--font-sans); }
 .chartGridLine { stroke:var(--rule); stroke-width:1; }
@@ -1108,6 +1123,10 @@
 .eventActions { display:flex; gap:8px; align-items:center; }
 .eventActions > button:not(.saveButton) { border:1px solid var(--rule); background:transparent; color:var(--muted); padding:8px 12px; cursor:pointer; }
 .eventManageList { margin-top:18px; }
+.eventManageHeading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.eventManageHeading h3 { margin:4px 0 12px; }
+.eventDeleteAll { border:1px solid var(--rule); background:transparent; color:var(--vermilion); padding:8px 11px; font:10px var(--font-mono); cursor:pointer; }
+.eventDeleteAll:hover { border-color:var(--vermilion); background:rgba(181,68,49,.08); }
 .eventManageList article { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--rule); }
 .eventManageList article span { color:var(--subtle); font-size:9px; }
 .eventManageList article strong { flex:1; color:var(--ink-soft); font-size:11px; }

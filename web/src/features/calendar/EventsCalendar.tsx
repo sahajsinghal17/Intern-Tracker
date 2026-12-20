@@ -42,6 +42,7 @@ export default function EventsCalendar() {
   const [form, setForm] = useState<FormState>(emptyForm);
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importMessage, setImportMessage] = useState("");
@@ -104,6 +105,24 @@ export default function EventsCalendar() {
     await load();
   }
 
+  async function removeAll() {
+    if (!events.length) return;
+    const milestoneCount = events.filter((item) => item.type === "project_milestone").length;
+    const milestoneNote = milestoneCount ? ` This includes ${milestoneCount} project milestone${milestoneCount === 1 ? "" : "s"}.` : "";
+    if (!window.confirm(`Delete all ${events.length} calendar events?${milestoneNote} This cannot be undone.`)) return;
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`${api}/events`, { method: "DELETE" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not delete all events.");
+      await load();
+      setNotice(`Deleted ${result.deleted} event${result.deleted === 1 ? "" : "s"}.`);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not delete all events.");
+    }
+  }
+
   async function importCodeforcesContests() {
     setImporting(true);
     setError("");
@@ -161,6 +180,7 @@ export default function EventsCalendar() {
   return <section className={styles.eventsSection} id="events">
     <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Dates to keep in view</p><h2>Calendar</h2></div><span className={styles.sectionIndex}>06 / EVENTS</span></div>
     {error && <p className={styles.formError} role="alert">{error}</p>}
+    {notice && <p className={styles.formNotice} role="status">{notice}</p>}
     <details className={styles.eventImportDetails}>
       <summary>Import Codeforces contests</summary>
       <div className={styles.eventImportRow}>
@@ -213,6 +233,6 @@ export default function EventsCalendar() {
         <div className={styles.eventActions}><button className={styles.saveButton} disabled={saving}>{saving?"Saving…":editing?"Save changes":"Add event"}</button>{editing&&<button type="button" onClick={()=>{setForm(emptyForm());setEditing(null);}}>Cancel</button>}</div>
       </form>
     </details>
-    {events.length>0&&<div className={styles.eventManageList}><h3>Manage events</h3>{events.map(item=><article key={item._id}><span>{item.status}</span><strong>{item.title}</strong><button onClick={()=>editEvent(item)}>Edit</button><button onClick={()=>void remove(item._id)}>Delete</button>{item.status==="upcoming"&&<button onClick={async()=>{await fetch(`${api}/events/${item._id}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({...item,status:"completed"})});await load();}}>Mark complete</button>}</article>)}</div>}
+    {events.length>0&&<div className={styles.eventManageList}><div className={styles.eventManageHeading}><h3>Manage events</h3><button className={styles.eventDeleteAll} type="button" onClick={() => void removeAll()}>Delete all events</button></div>{events.map(item=><article key={item._id}><span>{item.status}</span><strong>{item.title}</strong><button onClick={()=>editEvent(item)}>Edit</button><button onClick={()=>void remove(item._id)}>Delete</button>{item.status==="upcoming"&&<button onClick={async()=>{await fetch(`${api}/events/${item._id}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({...item,status:"completed"})});await load();}}>Mark complete</button>}</article>)}</div>}
   </section>;
 }

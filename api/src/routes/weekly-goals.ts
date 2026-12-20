@@ -18,11 +18,12 @@ router.get("/history", async (request, response, next) => {
     const sessions = await Session.find({
       ownerId: LOCAL_OWNER_ID,
       occurredAt: { $gte: firstStart },
-    }).select("track durationMinutes occurredAt").lean();
+    }).select("track durationMinutes outputQuantity outputUnit occurredAt").lean();
     const weeks = Array.from({ length: requested }, (_, index) => {
       const start = new Date(firstStart);
       start.setDate(start.getDate() + index * 7);
       const byTrack = Object.fromEntries(SESSION_TRACKS.map((track) => [track, { minutes: 0, sessions: 0 }]));
+      const outputTotals = Object.fromEntries(SESSION_TRACKS.map((track) => [track, new Map<string, { unit: string; quantity: number }>()])) as Record<string, Map<string, { unit: string; quantity: number }>>;
       for (const session of sessions) {
         const sessionWeek = new Date(session.occurredAt);
         sessionWeek.setHours(0, 0, 0, 0);
@@ -30,9 +31,19 @@ router.get("/history", async (request, response, next) => {
         if (sessionWeek.getTime() === start.getTime()) {
           byTrack[session.track].sessions += 1;
           byTrack[session.track].minutes += session.durationMinutes;
+          if (Number.isInteger(session.outputQuantity) && session.outputQuantity && session.outputUnit?.trim()) {
+            const unit = session.outputUnit.trim();
+            const unitKey = unit.toLocaleLowerCase();
+            const previous = outputTotals[session.track].get(unitKey);
+            outputTotals[session.track].set(unitKey, {
+              unit: previous?.unit ?? unit,
+              quantity: (previous?.quantity ?? 0) + session.outputQuantity,
+            });
+          }
         }
       }
-      return { weekStart: start.toISOString(), byTrack };
+      const outputsByTrack = Object.fromEntries(SESSION_TRACKS.map((track) => [track, Array.from(outputTotals[track].values())]));
+      return { weekStart: start.toISOString(), byTrack, outputsByTrack };
     });
     response.json({ weeks });
   } catch (error) {

@@ -5,6 +5,18 @@ import { WeeklyReview } from "../models/weekly-review.js";
 const router = Router();
 const fields = ["wins", "difficulties", "nextFocus"] as const;
 
+router.get("/", async (_request, response, next) => {
+  try {
+    const reviews = await WeeklyReview.find({ ownerId: LOCAL_OWNER_ID })
+      .sort({ weekStart: -1 })
+      .limit(5)
+      .lean();
+    response.json({ reviews });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/:weekStart", async (request, response, next) => {
   try {
     const weekStart = parseWeekStart(request.params.weekStart);

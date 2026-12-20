@@ -1,17 +1,31 @@
 # Intern Tracker web app
 
-This package contains the Next.js App Router interface for the Intern Tracker.
+This is the Next.js App Router interface for Intern Tracker. It talks to the separate Express API; the browser does not connect to MongoDB.
 
 ## Run locally
 
-From this directory, run `npm run dev` and open http://localhost:3000.
+Start the API and local MongoDB as described in the [repository README](../README.md), then run:
 
-## Current screen
+```sh
+npm install
+npm run dev
+```
 
-- The home route is in `src/app/page.tsx`.
-- Shared document setup and metadata are in `src/app/layout.tsx`.
-- The dashboard uses `src/app/page.module.css` and the global theme tokens in `src/app/globals.css`.
-- Dark is the default theme. The header toggle switches to the original light palette and saves the choice in the browser.
-- The dashboard is currently a visual shell; session data is not connected to the API yet.
+Open http://localhost:3000. The API is expected at `http://127.0.0.1:4000` in the current local setup.
 
-See the repository root README and `../docs/` for product scope, architecture, and the version roadmap.
+## Pages
+
+- `/` — this week's activity, goals, tracks, recent sessions, and upcoming events
+- `/log` — session entry form
+- `/activity` — session history and edit/delete actions
+- `/calendar` — events and project milestones
+- `/projects` — project records and linked development work
+- `/goals` — recurring weekly goals, activity comparisons, and weekly notes
+
+## Code layout
+
+- `src/app/` contains route entry points, shared workspace layout, metadata, and global styles.
+- `src/features/` contains page and interaction code grouped by feature.
+- `src/app/globals.css` holds shared theme and layout styles; the dark theme is the default and the theme choice is saved in the browser.
+
+The API address and web origin are currently set up for local development. Hosting the web app online will require production API configuration and coordinated CORS/authentication settings; see [Online readiness](../docs/ARCHITECTURE.md#online-readiness).

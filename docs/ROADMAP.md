@@ -47,11 +47,11 @@ This roadmap reflects the approved product direction. Detailed fields for distan
 
 ## 0.5 — Project evidence
 
-**Status: Implemented; final walkthrough pending.** Manage development projects, link DEV sessions, and record project milestones with evidence links. Deleting a project removes its milestones from the calendar and unlinks its sessions while preserving session history.
+**Status: Complete.** Manage development projects, link DEV sessions, and record project milestones with evidence links. Deleting a project removes its milestones from the calendar and unlinks its sessions while preserving session history.
 
 **Acceptance:** The user can create, edit, and delete projects; record and manage milestones with evidence links; link DEV sessions to projects; and delete a project without losing sessions. Project deletion removes milestones and unlinks sessions immediately in the calendar and project views.
 
-**Verification:** Automated project lifecycle API test plus a manual UI walkthrough of project CRUD, milestone CRUD, session linking, and deletion behavior.
+**Verification:** The project lifecycle API test passed. A manual click-through was not completed when this milestone was marked ready for release.
 
 ## 0.6 — Focused multi-page workspace
 
@@ -68,7 +68,7 @@ The redesign was implemented in small, usable steps while preserving existing se
 
 ## 0.7 — Insights
 
-Expand the weekly goals experience with historical views, explanations of patterns across tracks and outcomes, and a manual weekly reflection. Ground insights in saved activity.
+**Status: In progress.** The goals page compares time and session counts by track across the latest two four-week periods, compares recorded output quantities, and shows the five latest weekly notes with create/edit actions. Continue refining plain-language explanations grounded in saved activity.
 
 ## 0.8 — AI-assisted review
 
@@ -76,7 +76,11 @@ Add an optional, editable AI draft to the weekly review and compare hosted and l
 
 ## 0.9 — Release readiness
 
-Refine accessibility, responsive behavior, motion settings, reliability, privacy, and backup/export. Decide whether the first release remains local or is deployed. Add authentication before online access.
+Refine accessibility, responsive behavior, motion settings, reliability, privacy, and backup/export. Decide whether the first release remains local or is deployed. If online access is chosen, define authentication and ownership, hosting, production configuration, migration, and backup/restore before exposing the app.
+
+## Upcoming planning discussion — Online access
+
+Before choosing a host or changing the app, review the [online-readiness notes](ARCHITECTURE.md#online-readiness). The current implementation is local-only: the API binds to loopback, MongoDB is local, and all records use one fixed owner identifier. The discussion should settle the intended audience and access model first, then compare hosting and data migration options. No provider or authentication approach has been selected.
 
 ## 1.0 — Dependable personal release
 
