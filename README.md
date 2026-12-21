@@ -18,9 +18,9 @@ Versions 0.1–0.6 and 0.8 are complete. Version 0.7 is in progress with activit
 
 ## Local development
 
-Requirements: Node.js/npm and Docker Desktop.
+Requirements: Node.js/npm. MongoDB can run through the currently configured Atlas connection or through Docker Compose for local fallback use.
 
-Start MongoDB from the repository root:
+The active development setup uses MongoDB Atlas. Set `MONGODB_URI` in the ignored `api/.env` file to your Atlas connection string. Keep that credential private and out of Git. To use the local Docker database instead, set `MONGODB_URI=mongodb://127.0.0.1:27017/intern_tracker` and start MongoDB from the repository root:
 
 ```sh
 docker compose up -d
@@ -40,7 +40,7 @@ npm install
 npm run dev
 ```
 
-Open the web app at http://localhost:3000. The API health endpoint is http://127.0.0.1:4000/api/health. MongoDB 7.0.50 is available at `127.0.0.1:27017`; Docker Compose keeps its data in a named local volume. Stop the database with `docker compose down` from the repository root. This preserves the volume; removing the volume deletes the local database contents.
+Open the web app at http://localhost:3000. The API health endpoint is http://127.0.0.1:4000/api/health; it reports whether the API is connected to the configured MongoDB. Docker Compose uses MongoDB 7.0.50 at `127.0.0.1:27017` and keeps its data in a named local volume. Stop that optional local database with `docker compose down`; this preserves the volume.
 
 Useful checks:
 
@@ -58,7 +58,7 @@ npm run build
 
 The current setup is intentionally local-only. The API listens on `127.0.0.1`, MongoDB is exposed only on localhost, and API records use a fixed `local-owner` identity. These are not online account controls. Do not expose this API or database to the public internet in its current form.
 
-Before an online release, the project needs decisions and implementation for authentication, deriving each record's owner from the signed-in identity, hosting for the web/API/database, production configuration and secrets, HTTPS and allowed web origins, and a safe migration plus backup/restore plan for the local data. The API and web configuration currently assume local addresses, so deployment will need environment-based production URLs and a deployment-specific connection setup. See [Architecture](docs/ARCHITECTURE.md#online-readiness) for the preparation checklist. These are topics for the next planning discussion, not decisions already made.
+Before an online release, the project needs decisions and implementation for authentication, deriving each record's owner from the signed-in identity, hosting for the web/API, production configuration and secrets, HTTPS and allowed web origins, and a backup/restore plan. Atlas is verified for local development; production network access and environment separation still need configuration. The API and web configuration currently assume local addresses. See [Architecture](docs/ARCHITECTURE.md#online-readiness) for the preparation checklist.
 
 ## Documentation
 

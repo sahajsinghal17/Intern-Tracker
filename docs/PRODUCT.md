@@ -92,4 +92,4 @@ AI is an optional review aid. The 0.8 slice requests a draft from Groq using onl
 
 ## Online access discussion
 
-Online access is not implemented or approved yet. Before exposing the app outside the local machine, decide who can use it, how sign-in and account recovery work, which hosting and database services fit, how local records move to the hosted database, and how backups can be restored. The current fixed local owner and localhost-only services are development choices, not an online privacy boundary. See the [architecture preparation notes](ARCHITECTURE.md#online-readiness).
+Online access is not implemented yet. Local development is connected to MongoDB Atlas and starts with fresh data; Docker remains available as a local fallback. Before public access, define who can use the app, sign-in and account recovery, production network access, and backup/restore. Vercel is the first app-hosting option to evaluate. The current fixed local owner and localhost-only API are development choices, not an online privacy boundary. See the [architecture preparation notes](ARCHITECTURE.md#online-readiness).

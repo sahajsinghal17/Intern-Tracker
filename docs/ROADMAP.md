@@ -76,13 +76,17 @@ The redesign was implemented in small, usable steps while preserving existing se
 
 The optional hosted model integration is compatible with a future hosted website. Local-model support is not part of this milestone. Free-plan limits and provider data handling should be reviewed as part of online release readiness. Generated text remains a draft and never replaces saved writing automatically.
 
+## Before 0.9 — Interface polish
+
+Polish the existing pages and add restrained, purposeful animations before release-readiness work. Keep motion optional through reduced-motion preferences and preserve the editorial visual direction. This work has not started yet.
+
 ## 0.9 — Release readiness
 
-Refine accessibility, responsive behavior, motion settings, reliability, privacy, and backup/export. Decide whether the first release remains local or is deployed. If online access is chosen, define authentication and ownership, hosting, production configuration, migration, and backup/restore before exposing the app.
+Refine accessibility, responsive behavior, reliability, privacy, and backup/export. If online access is chosen, define authentication and ownership, hosting, production configuration, and backup/restore before exposing the app.
 
 ## Upcoming planning discussion — Online access
 
-Before choosing a host or changing the app, review the [online-readiness notes](ARCHITECTURE.md#online-readiness). The current implementation is local-only: the API binds to loopback, MongoDB is local, and all records use one fixed owner identifier. The discussion should settle the intended audience and access model first, then compare hosting and data migration options. No provider or authentication approach has been selected.
+Before choosing a host or changing the app, review the [online-readiness notes](ARCHITECTURE.md#online-readiness). Atlas is verified for local development, while the API still binds to loopback and all records use one fixed owner identifier. The discussion should settle the intended audience and access model first, then evaluate Vercel deployment and production database access. Authentication and public deployment are not implemented.
 
 ## 1.0 — Dependable personal release
 

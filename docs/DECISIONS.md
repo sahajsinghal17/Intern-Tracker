@@ -26,9 +26,12 @@
 | D-020 | Send only structured weekly totals and goal target/actual values to Groq | Exclude session titles, details, links, results, notes, and saved weekly reflection text from the prompt | 2026-12-19 |
 | D-021 | Keep generated review fields separate and apply them individually | Preserve the user's current editor content and require the existing Save action to persist any generated wording | 2026-12-19 |
 | D-022 | Use a hosted model for AI review; do not add local-model support in 0.8 | Keep the integration compatible with a future hosted website without requiring a model server on the user's computer | 2026-12-19 |
+| D-023 | Use MongoDB Atlas for development and evaluate Vercel for app hosting after Atlas works locally | Reuse the existing `MONGODB_URI` configuration and prepare the database before choosing the final deployment shape | 2026-12-19 |
+| D-024 | Polish the UI and add purposeful animations before starting 0.9 release-readiness work | Improve the current experience before deployment and release decisions | 2026-12-19 |
 
 ## Open before the relevant milestone
 
 - Decide whether to remove the unused experimental account activity UI/API code during a later cleanup.
 - Revisit the free-plan limits and provider data-handling details if the draft feature becomes part of an online release.
-- Before any online access, decide the intended audience (private single user or multiple accounts), authentication and account recovery, web/API/database hosting, production configuration, local data migration, and backup/restore approach. The current loopback API and fixed `local-owner` must not be treated as production access controls. See [Online readiness](ARCHITECTURE.md#online-readiness).
+- Decide authentication and account recovery before any public deployment; the fixed local owner is not online authorization.
+- Before any online access, decide the intended audience (private single user or multiple accounts), authentication and account recovery, web/API hosting, production configuration, and backup/restore approach. The current loopback API and fixed `local-owner` must not be treated as production access controls. See [Online readiness](ARCHITECTURE.md#online-readiness).

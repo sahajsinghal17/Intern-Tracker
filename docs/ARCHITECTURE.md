@@ -4,7 +4,7 @@
 
 - Web app: Next.js App Router with TypeScript
 - API: separate Express REST API on Node.js with TypeScript
-- Database: local MongoDB 7.0.50 through Docker Compose, accessed through Mongoose
+- Database: MongoDB Atlas for current development, accessed through Mongoose; MongoDB 7.0.50 through Docker Compose remains an optional local fallback
 - Repository: one repository containing separate web and API applications
 - Authentication: none for local 0.1
 
@@ -15,7 +15,7 @@
 - The goals feature combines recurring goals, historical charts, plain-language per-track time/session comparisons, recorded output comparisons, and the weekly notes list/editor. The 0.7 comparison uses the latest and preceding four-week periods; the list shows the five latest saved notes.
 - api/ contains an Express server, CORS configuration for the local web origin, and GET /api/health.
 - Route pages compose focused Client Components for live data and interactions; shared page framing and route entry points remain in the App Router.
-- The API connects to MongoDB at startup and implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
+- The API connects to the database configured by `MONGODB_URI` at startup. It retries initial connection three times, with a two-second pause between attempts and a ten-second server-selection timeout per attempt. It implements POST, GET, PATCH, and DELETE for /api/sessions, GET /api/summary, and GET/PUT for /api/weekly-reviews/:weekStart.
 - The events feature adds GET/POST /api/events and PUT/DELETE /api/events/:id, with local-owner filtering.
 - 0.5 adds project CRUD and project detail APIs. Projects link to DEV sessions and project milestone events; deleting a project unlinks sessions and deletes its milestone events.
 - The integrations API currently contains an experimental Codeforces contest importer and public GitHub, Codeforces, and LeetCode activity lookups. These endpoints are retained in code but are outside the planned product scope and are not linked from active pages.
@@ -106,16 +106,16 @@ The goals page sends only the requested Monday week start to Express. The API ca
 
 ## Online readiness
 
-The current project is configured for local development and is not ready to expose to the internet:
+The current project is configured for local development and is not ready to expose to the internet. Local API connectivity to MongoDB Atlas has been verified. Existing Docker records will not be migrated; the owner chose to start fresh in Atlas.
 
-- `api/src/server.ts` listens on `127.0.0.1`; `compose.yaml` binds MongoDB to `127.0.0.1:27017`. These local binds must be replaced or adapted for the selected hosting environment without making the database publicly reachable.
+- `api/src/server.ts` listens on `127.0.0.1`; `compose.yaml` binds MongoDB to `127.0.0.1:27017`. Keep Docker available as a local fallback. Hosted API binding and Atlas network access must later be configured without making the database publicly reachable.
 - `api/.env.example` currently supplies a local MongoDB URI, API port, and one web origin. Web features accept `NEXT_PUBLIC_API_URL`, defaulting to the local API URL. Production values need to be supplied by the hosting environment, with credentials stored as host-managed secrets rather than committed files.
 - CORS currently allows one local web origin. Production web/API origins and any credentialed authentication requests need a deliberate policy.
 - There is no sign-in, session verification, or account recovery. The fixed local owner is not a security boundary; authentication and server-side authorization are prerequisites to remote access.
-- The local MongoDB named volume is the only current persistence setup. A migration needs an explicit export/import plan, a validation check against expected record counts and ownership, and tested backup restoration before the original data is retired.
+- Keep the old Docker volume intact unless the owner later chooses to remove it. For local Atlas access, use a database user with only the required database access and allowlist the current development IP; do not use a broad `0.0.0.0/0` access entry as a shortcut.
 - Production readiness also requires HTTPS, environment separation, database access controls and encrypted connections where supported, operational error visibility, and a recovery plan. Provider choice and single-user versus multi-user access remain open decisions.
 
-For the next discussion, decide in this order: who needs access; whether it is one private user or multiple accounts; authentication and account recovery expectations; hosting shape for Next.js and Express; managed MongoDB option; and how local data will be moved, backed up, and restored. These are planning items, not an approved provider choice or implementation plan.
+The agreed order is: (1) Atlas local connection and fresh app reads/writes (complete), (2) polish the UI before 0.9, (3) decide authentication and single-user versus multi-user access before any public deployment, then (4) evaluate deploying the Next.js and Express apps and configure production secrets, origins, and Atlas network access. Vercel is the intended first hosting option to evaluate; its Express support may fit the separate API, but the app entrypoint, monorepo settings, and runtime database connection behavior still need a deployment-specific review.
 
 ## Design constraint
 

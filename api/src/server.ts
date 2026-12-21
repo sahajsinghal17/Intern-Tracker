@@ -2,6 +2,9 @@ import "dotenv/config";
 import app from "./app.js";
 import { connectDatabase, disconnectDatabase } from "./config/database.js";
 
+const databaseConnectionAttempts = 3;
+const databaseRetryDelayMs = 2_000;
+
 async function startServer() {
   const mongoUri = process.env.MONGODB_URI;
 
@@ -9,8 +12,8 @@ async function startServer() {
     throw new Error("MONGODB_URI is required. Copy api/.env.example to api/.env.");
   }
 
-  await connectDatabase(mongoUri);
-  console.log("Connected to local MongoDB.");
+  await connectWithRetry(mongoUri);
+  console.log("Connected to MongoDB.");
 
   const port = Number(process.env.PORT ?? 4000);
   const server = app.listen(port, "127.0.0.1", () => {
@@ -27,6 +30,21 @@ async function startServer() {
 
   process.once("SIGINT", () => void shutdown("SIGINT"));
   process.once("SIGTERM", () => void shutdown("SIGTERM"));
+}
+
+async function connectWithRetry(uri: string) {
+  for (let attempt = 1; attempt <= databaseConnectionAttempts; attempt += 1) {
+    try {
+      await connectDatabase(uri);
+      return;
+    } catch {
+      console.warn(`MongoDB connection attempt ${attempt} of ${databaseConnectionAttempts} failed.`);
+      if (attempt === databaseConnectionAttempts) {
+        throw new Error("Could not connect to MongoDB after 3 attempts. Check the connection URI and Atlas network access.");
+      }
+      await new Promise((resolve) => setTimeout(resolve, databaseRetryDelayMs));
+    }
+  }
 }
 
 void startServer().catch((error: unknown) => {
