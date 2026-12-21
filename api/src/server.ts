@@ -1,6 +1,6 @@
 import "dotenv/config";
 import app from "./app.js";
-import { connectDatabaseWithRetry, disconnectDatabase } from "./config/database.js";
+import { disconnectDatabase } from "./config/database.js";
 
 async function startServer() {
   const mongoUri = process.env.MONGODB_URI;
@@ -9,12 +9,9 @@ async function startServer() {
     throw new Error("MONGODB_URI is required. Copy api/.env.example to api/.env.");
   }
 
-  await connectDatabaseWithRetry(mongoUri);
-  console.log("Connected to MongoDB.");
-
   const port = Number(process.env.PORT ?? 4000);
   const server = app.listen(port, () => {
-    console.log("Intern Tracker API listening on port " + port);
+    console.log("Intern Tracker API listening on port " + port + "; MongoDB connects when an API request arrives.");
   });
 
   async function shutdown(signal: string) {
