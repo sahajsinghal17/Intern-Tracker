@@ -6,7 +6,7 @@ Keep preparation activity for internship season in one place, make it easy to re
 
 ## Audience and initial boundary
 
-The first user is the project owner. The product is a preparation journal, not a job application tracker. External account activity connections are not part of the planned product. The app currently runs locally; the next planning discussion will decide whether online access belongs in the product and what would need to change first. AI assistance remains a later, optional capability.
+The first user is the project owner. The product is a preparation journal, not a job application tracker. External account activity connections are not part of the planned product. The app currently runs locally; the next planning discussion will decide whether online access belongs in the product and what would need to change first. AI is optional and currently limited to the weekly review draft in 0.8; no other AI behavior is committed to the roadmap.
 
 ## Core session record
 
@@ -37,7 +37,7 @@ These fields are optional and appear based on the selected track:
 
 The app uses a set of focused pages. The home page shows this week's activity so far, weekly goals, preparation tracks, recent activity, and events today or within the next seven days. Clear actions lead to logging a session, opening the calendar, managing projects, and opening weekly goals. The session logging page contains only the session form; full session history and edit/delete controls live on the activity page. The sidebar navigates between pages and highlights the current page.
 
-External account Connections are not part of the planned product. Weekly notes are integrated into the goals page: show the five latest saved notes and offer an explicit action to create or edit a note. The manual note list and activity comparisons are part of 0.7; optional AI-assisted review is planned for 0.8.
+External account Connections are not part of the planned product. Weekly notes are integrated into the goals page: show the five latest saved notes and offer an explicit action to create or edit a note. The manual note list and activity comparisons are part of 0.7; optional AI-assisted review is implemented in 0.8.
 
 In 0.7, insights compare recent and prior four-week periods by track for recorded time and session count. Output quantities are compared only for the same track and matching unit; unlike units stay separate.
 
@@ -88,7 +88,7 @@ A print-inspired training journal with editorial headings, compact statistics, a
 
 ## AI direction
 
-AI is a later, optional review aid. The user can write reflections manually and may request an editable AI draft. Charts should be grounded in recorded data; AI may help interpret or propose views of that data.
+AI is an optional review aid. The 0.8 slice requests a draft from Groq using only structured totals for that week and goal targets/actuals. Session titles, session details, links, and the user's written weekly note are excluded from the request. The draft appears separately; the user can apply individual suggestions to the editor and must still save the note themselves. Other possible AI uses, such as helping interpret activity views, are ideas only and are not in the approved scope.
 
 ## Online access discussion
 

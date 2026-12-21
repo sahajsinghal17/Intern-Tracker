@@ -72,7 +72,9 @@ The redesign was implemented in small, usable steps while preserving existing se
 
 ## 0.8 — AI-assisted review
 
-Add an optional, editable AI draft to the weekly review and compare hosted and local models using quality, cost, response time, setup effort, and privacy. Keep charts tied to app data.
+**Status: In progress.** The implementation uses Groq's hosted free plan to create an optional weekly note draft. It sends weekly session totals, output totals, and goal targets/actuals only; it does not send session titles or the user's written weekly note. The model returns separate wins, difficulties, and next-focus suggestions. The user can apply each field to the editor, then save it through the existing manual flow. API typecheck, web lint, and production build pass; a live generation walkthrough is pending the Groq key being configured locally.
+
+Remaining 0.8 work: check draft quality against representative weeks, compare response time and setup effort, and decide whether adding local-model support is useful. Record the free-plan limits and provider data handling accurately. Keep charts tied to saved app data and never replace a user's saved writing automatically.
 
 ## 0.9 — Release readiness
 

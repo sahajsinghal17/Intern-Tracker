@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import styles from "../../app/page.module.css";
 
 type ReviewFields = { wins: string; difficulties: string; nextFocus: string };
+type ReviewField = keyof ReviewFields;
 type ReviewNote = ReviewFields & { _id: string; weekStart: string };
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api";
 const emptyReview = (): ReviewFields => ({ wins: "", difficulties: "", nextFocus: "" });
@@ -24,6 +25,9 @@ export default function WeeklyReview() {
   const [reviews, setReviews] = useState<ReviewNote[]>([]);
   const [editingWeek, setEditingWeek] = useState<string | null>(null);
   const [draft, setDraft] = useState<ReviewFields>(emptyReview);
+  const [aiDraft, setAiDraft] = useState<ReviewFields | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [draftError, setDraftError] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -51,6 +55,8 @@ export default function WeeklyReview() {
     const existing = reviews.find((review) => review.weekStart.slice(0, 10) === week);
     setEditingWeek(week);
     setDraft(existing ? { wins: existing.wins, difficulties: existing.difficulties, nextFocus: existing.nextFocus } : emptyReview());
+    setAiDraft(null);
+    setDraftError("");
     setMessage("");
     setError("");
   }
@@ -58,8 +64,35 @@ export default function WeeklyReview() {
   function openEdit(review: ReviewNote) {
     setEditingWeek(review.weekStart.slice(0, 10));
     setDraft({ wins: review.wins, difficulties: review.difficulties, nextFocus: review.nextFocus });
+    setAiDraft(null);
+    setDraftError("");
     setMessage("");
     setError("");
+  }
+
+  async function generateDraft() {
+    if (!editingWeek) return;
+    setGenerating(true);
+    setDraftError("");
+    try {
+      const response = await fetch(`${api}/ai/weekly-review/draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ weekStart: editingWeek }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not generate a draft.");
+      setAiDraft(result.draft);
+    } catch (reason) {
+      setDraftError(reason instanceof Error ? reason.message : "Could not generate a draft.");
+    } finally {
+      setGenerating(false);
+    }
+  }
+
+  function applyDraftField(field: ReviewField) {
+    if (!aiDraft) return;
+    setDraft((current) => ({ ...current, [field]: aiDraft[field] }));
   }
 
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -98,6 +131,23 @@ export default function WeeklyReview() {
 
     {editingWeek ? <form className={styles.reviewForm} onSubmit={save}>
       <h3>{formatWeek(editingWeek)}</h3>
+      <div className={styles.aiDraftActions}>
+        <button className={styles.aiDraftButton} type="button" disabled={generating || saving} onClick={() => void generateDraft()}>
+          {generating ? "Drafting…" : aiDraft ? "Draft again" : "Draft with AI"}
+        </button>
+        <p>Groq receives this week’s totals and goals. Your note text stays here.</p>
+      </div>
+      {draftError && <p className={styles.formError} role="alert">{draftError}</p>}
+      {aiDraft && <section className={styles.aiDraftPanel} aria-label="AI generated draft" aria-live="polite">
+        {([
+          ["wins", "What felt good"],
+          ["difficulties", "Where you got stuck"],
+          ["nextFocus", "Carry forward"],
+        ] as const).map(([field, label]) => <div className={styles.aiDraftField} key={field}>
+          <div><strong>{label}</strong><p>{aiDraft[field]}</p></div>
+          <button type="button" onClick={() => applyDraftField(field)}>Use this wording</button>
+        </div>)}
+      </section>}
       <label>What felt good this week?
         <textarea rows={3} maxLength={5000} value={draft.wins} disabled={saving} onChange={(event) => setDraft({ ...draft, wins: event.target.value })} />
       </label>
@@ -110,7 +160,7 @@ export default function WeeklyReview() {
       <div className={styles.reviewSaveRow}>
         <p className={error ? styles.formError : styles.formNotice} role="status">{error || "Saved privately in your local journal."}</p>
         <button className={styles.saveButton} type="submit" disabled={saving}>{saving ? "Saving…" : "Save note"}</button>
-        <button className={styles.reviewCancel} type="button" disabled={saving} onClick={() => { setEditingWeek(null); setError(""); }}>Cancel</button>
+        <button className={styles.reviewCancel} type="button" disabled={saving || generating} onClick={() => { setEditingWeek(null); setError(""); setAiDraft(null); setDraftError(""); }}>Cancel</button>
       </div>
     </form> : loading ? <p className={styles.formNotice}>Loading weekly notes…</p> : reviews.length ? <div className={styles.reviewNoteList}>
       {reviews.map((review) => <article className={styles.reviewNoteCard} key={review._id}>

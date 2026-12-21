@@ -22,9 +22,13 @@
 | D-016 | Use MongoDB 7.0.50 in Docker Compose for this development host | MongoDB 8.0 exits on the Docker host kernel; official MongoDB notes 7.0 is unaffected | 2026-12-17 |
 | D-017 | Redesign the long dashboard as a small multi-page preparation app | Keep the home page focused on weekly activity, goals, tracks, recent sessions, and near-term events, with direct paths to logging, calendar, and projects | 2026-12-19 |
 | D-018 | Remove Connections as a product milestone; expand Weekly review within the goals experience in 0.7 and 0.8 | External activity connections add little practical value, while reflection remains useful as part of reviewing weekly preparation | 2026-12-19 |
+| D-019 | Start 0.8 with Groq's hosted free plan for optional weekly review drafts | Avoid per-request provider charges for the personal prototype; keep the model configurable | 2026-12-19 |
+| D-020 | Send only structured weekly totals and goal target/actual values to Groq | Exclude session titles, details, links, results, notes, and saved weekly reflection text from the prompt | 2026-12-19 |
+| D-021 | Keep generated review fields separate and apply them individually | Preserve the user's current editor content and require the existing Save action to persist any generated wording | 2026-12-19 |
 
 ## Open before the relevant milestone
 
 - Decide whether to remove the unused experimental account activity UI/API code during a later cleanup.
-- Compare hosted and local language model options for the 0.8 weekly review.
+- Compare Groq draft quality, response time, and setup effort against representative weeks; decide whether local-model support adds enough value to the 0.8 scope.
+- Revisit the free-plan limits and provider data-handling details if the draft feature becomes part of an online release.
 - Before any online access, decide the intended audience (private single user or multiple accounts), authentication and account recovery, web/API/database hosting, production configuration, local data migration, and backup/restore approach. The current loopback API and fixed `local-owner` must not be treated as production access controls. See [Online readiness](ARCHITECTURE.md#online-readiness).

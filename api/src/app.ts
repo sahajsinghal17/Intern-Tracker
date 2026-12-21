@@ -8,6 +8,7 @@ import outputUnitsRouter from "./routes/output-units.js";
 import eventsRouter from "./routes/events.js";
 import projectsRouter from "./routes/projects.js";
 import integrationsRouter from "./routes/integrations.js";
+import aiReviewRouter from "./routes/ai-review.js";
 
 const app = express();
 const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
@@ -21,6 +22,7 @@ app.use("/api/output-units", outputUnitsRouter);
 app.use("/api/events", eventsRouter);
 app.use("/api/projects", projectsRouter);
 app.use("/api/integrations", integrationsRouter);
+app.use("/api/ai", aiReviewRouter);
 
 app.get("/api/health", (_request, response) => {
   const connected = isDatabaseConnected();

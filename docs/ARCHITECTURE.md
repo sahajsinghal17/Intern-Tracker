@@ -41,7 +41,7 @@ web/src/
     shared/            # form controls used by multiple features
 ```
 
-The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those boundaries and avoid moving files without a route or ownership benefit. External Connections are outside the product plan. Weekly notes are part of the goals experience; optional AI-assisted review remains planned for 0.8.
+The API remains separated into `config`, `models`, and `routes`; it stays one Express application. Further cleanup should preserve those boundaries and avoid moving files without a route or ownership benefit. External Connections are outside the product plan. Weekly notes are part of the goals experience, with the optional AI draft implemented in 0.8.
 
 ## Request and storage flow
 
@@ -81,6 +81,7 @@ Implemented:
 - GET /api/summary: return current-week totals and totals per track. The local API process timezone defines the start of the week.
 - GET and PUT /api/weekly-reviews/:weekStart: load or save the owner's reflection for a Monday start date.
 - GET /api/weekly-reviews: return the five newest saved reflections for the goals-page notes list.
+- POST /api/ai/weekly-review/draft: create an on-demand Groq draft from that week's structured activity totals and goal targets/actuals. It does not read or send free-text session data or the saved weekly note. Requires `GROQ_API_KEY`; optional `GROQ_MODEL` defaults to `openai/gpt-oss-20b`. Chat Completions returns a strict schema-constrained draft without saving it.
 - GET/POST /api/weekly-goals: list goals with current actuals or create a recurring target; PUT/DELETE /api/weekly-goals/:id update or remove it.
 - GET /api/weekly-goals/history?weeks=4|12|26: weekly time and session totals by track.
 - GET/POST /api/output-units: list standard plus owner-created track units, or add a custom unit shared by session and goal forms.
@@ -96,6 +97,12 @@ Invalid session input returns a client error with a short explanation. Edit and 
 ## Local ownership and future accounts
 
 The local server supplies one fixed owner identifier (`local-owner`). Every user-owned record carries `ownerId`; route handlers apply it when reading and writing records. Before online access, the API must derive ownership from a verified authenticated identity rather than accepting an owner from the browser. Data migration must also assign the existing local owner's records to the chosen account identity.
+
+## AI review flow (0.8)
+
+The goals page sends only the requested Monday week start to Express. The API calculates that week's per-track session counts, minutes, output totals, and weekly goal target/actual pairs from MongoDB. It selects only structured fields from sessions, leaving titles, details, links, results, notes, and saved review text out of the model request. Express calls Groq with the API key from its environment and asks for three short fields in a strict JSON schema. The browser shows those fields separately; applying a field updates only that editor field, and the existing Save action remains the only way to persist review text.
+
+`GROQ_API_KEY` belongs in the ignored `api/.env` file for local use or a host-managed secret store in a future deployment. `GROQ_MODEL` can select an available model. Groq says inference content is not retained by default, but it may temporarily log inputs and outputs for reliability or abuse investigations for up to 30 days. API errors are returned without exposing provider response details to the browser.
 
 ## Online readiness
 

@@ -20,7 +20,7 @@ Open http://localhost:3000. The API is expected at `http://127.0.0.1:4000` in th
 - `/activity` — session history and edit/delete actions
 - `/calendar` — events and project milestones
 - `/projects` — project records and linked development work
-- `/goals` — recurring weekly goals, activity comparisons, and weekly notes
+- `/goals` — recurring weekly goals, activity comparisons, and weekly notes with optional AI draft suggestions
 
 ## Code layout
 
@@ -28,4 +28,4 @@ Open http://localhost:3000. The API is expected at `http://127.0.0.1:4000` in th
 - `src/features/` contains page and interaction code grouped by feature.
 - `src/app/globals.css` holds shared theme and layout styles; the dark theme is the default and the theme choice is saved in the browser.
 
-The API address and web origin are currently set up for local development. Hosting the web app online will require production API configuration and coordinated CORS/authentication settings; see [Online readiness](../docs/ARCHITECTURE.md#online-readiness).
+The AI draft button requires `GROQ_API_KEY` in `api/.env`; its provider request is made by Express, so the key stays out of browser code. The API address and web origin are currently set up for local development. Hosting the web app online will require production API configuration and coordinated CORS/authentication settings; see [Online readiness](../docs/ARCHITECTURE.md#online-readiness).

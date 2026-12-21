@@ -4,7 +4,7 @@ A personal-first preparation journal for competitive programming (CP), data stru
 
 ## Current status
 
-Versions 0.1–0.6 are complete. Version 0.7 is in progress: the goals page now compares activity across two four-week periods and lists the five latest weekly notes, with actions to write or edit a note. The app is still a local, single-owner application. The next planning discussion is about what it would take to make it available online; no hosting or authentication approach has been selected.
+Versions 0.1–0.6 are complete. Version 0.7 is in progress with activity comparisons and saved weekly notes. Version 0.8 is in progress: weekly reviews can request an optional Groq draft based on weekly totals and goals, while keeping the user's writing separate. The integration is implemented; a live generation walkthrough still depends on a Groq key in `api/.env`. The app is still a local, single-owner application. The next planning discussion is about what it would take to make it available online; no hosting or authentication approach has been selected.
 
 ## Product direction
 
@@ -13,7 +13,7 @@ Versions 0.1–0.6 are complete. Version 0.7 is in progress: the goals page now 
 - Separate pages are available for logging, activity history, calendar, projects, and goals.
 - Dark is the default theme, with light theme available. The visual direction is print-inspired and editorial.
 - Historical comparisons are welcome. Progress bars, streaks, scores, and gamified completion indicators are out.
-- Weekly notes remain user-written. Optional AI review drafts are planned for 0.8.
+- Weekly notes remain user-written. Optional AI draft suggestions are available in 0.8; they never save or replace a note automatically.
 - The project owner stages, commits, tags, and pushes changes manually.
 
 ## Local development
@@ -26,7 +26,7 @@ Start MongoDB from the repository root:
 docker compose up -d
 ```
 
-Copy `api/.env.example` to `api/.env` if needed. Then run the API and web app in separate terminals:
+Copy `api/.env.example` to `api/.env` if needed. AI drafting is optional; add your Groq API key to `GROQ_API_KEY` in this ignored local file to enable it. The default model is `openai/gpt-oss-20b`; Groq free-plan model limits apply. Never put the key in web code or commit it. Then run the API and web app in separate terminals:
 
 ```sh
 cd api

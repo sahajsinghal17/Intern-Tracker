@@ -1196,6 +1196,16 @@
   flex: 0 0 auto;
 }
 
+.aiDraftActions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+.aiDraftButton,.aiDraftField button { border:1px solid var(--review-rule); background:transparent; color:var(--review-ink); padding:8px 11px; font:inherit; font-size:10px; cursor:pointer; }
+.aiDraftButton:disabled { opacity:.55; cursor:wait; }
+.aiDraftActions p { margin:0; color:var(--review-muted); font-size:10px; }
+.aiDraftPanel { display:grid; gap:10px; padding:13px; border-left:2px solid var(--review-rule); background:rgba(0,0,0,.04); }
+.aiDraftField { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px 16px; }
+.aiDraftField strong { color:var(--review-muted); font:9px var(--font-mono); letter-spacing:.05em; text-transform:uppercase; }
+.aiDraftField p { margin:5px 0 0; color:var(--review-ink); font-size:11px; line-height:1.6; white-space:pre-wrap; }
+.aiDraftField button { flex:0 0 auto; padding:6px 8px; color:var(--review-muted); }
+
 .reviewSection .eyebrow {
   color: var(--review-muted);
 }
