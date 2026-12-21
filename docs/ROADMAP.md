@@ -72,9 +72,9 @@ The redesign was implemented in small, usable steps while preserving existing se
 
 ## 0.8 — AI-assisted review
 
-**Status: In progress.** The implementation uses Groq's hosted free plan to create an optional weekly note draft. It sends weekly session totals, output totals, and goal targets/actuals only; it does not send session titles or the user's written weekly note. The model returns separate wins, difficulties, and next-focus suggestions. The user can apply each field to the editor, then save it through the existing manual flow. API typecheck, web lint, and production build pass; a live generation walkthrough is pending the Groq key being configured locally.
+**Status: Complete.** Weekly review can request an optional draft from Groq using weekly session totals, output totals, and goal targets/actuals only. Session titles and the user's written weekly note are not sent. The model returns separate wins, difficulties, and next-focus suggestions; the user can apply fields individually and save them through the existing manual flow. API typecheck, web lint, production build, live generation, and an evaluation with fictional weekly summaries are complete. The initial evaluation had one JSON validation error; a retry returned all three drafts in about 0.8–1.2 seconds. The owner reviewed the behavior and considers Groq suitable for this milestone.
 
-Remaining 0.8 work: check draft quality against representative weeks, compare response time and setup effort, and decide whether adding local-model support is useful. Record the free-plan limits and provider data handling accurately. Keep charts tied to saved app data and never replace a user's saved writing automatically.
+The optional hosted model integration is compatible with a future hosted website. Local-model support is not part of this milestone. Free-plan limits and provider data handling should be reviewed as part of online release readiness. Generated text remains a draft and never replaces saved writing automatically.
 
 ## 0.9 — Release readiness
 

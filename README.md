@@ -4,7 +4,7 @@ A personal-first preparation journal for competitive programming (CP), data stru
 
 ## Current status
 
-Versions 0.1–0.6 are complete. Version 0.7 is in progress with activity comparisons and saved weekly notes. Version 0.8 is in progress: weekly reviews can request an optional Groq draft based on weekly totals and goals, while keeping the user's writing separate. The integration is implemented; a live generation walkthrough still depends on a Groq key in `api/.env`. The app is still a local, single-owner application. The next planning discussion is about what it would take to make it available online; no hosting or authentication approach has been selected.
+Versions 0.1–0.6 and 0.8 are complete. Version 0.7 is in progress with activity comparisons and saved weekly notes. Weekly reviews can request an optional Groq draft based on weekly totals and goals, while keeping the user's writing separate. The app is still a local, single-owner application. The next planning discussion is about what it would take to make it available online; no hosting or authentication approach has been selected.
 
 ## Product direction
 
