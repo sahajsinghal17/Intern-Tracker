@@ -26,8 +26,9 @@
 | D-020 | Send only structured weekly totals and goal target/actual values to Groq | Exclude session titles, details, links, results, notes, and saved weekly reflection text from the prompt | 2026-12-19 |
 | D-021 | Keep generated review fields separate and apply them individually | Preserve the user's current editor content and require the existing Save action to persist any generated wording | 2026-12-19 |
 | D-022 | Use a hosted model for AI review; do not add local-model support in 0.8 | Keep the integration compatible with a future hosted website without requiring a model server on the user's computer | 2026-12-19 |
-| D-023 | Use MongoDB Atlas for development and evaluate Vercel for app hosting after Atlas works locally | Reuse the existing `MONGODB_URI` configuration and prepare the database before choosing the final deployment shape | 2026-12-19 |
+| D-023 | Use MongoDB Atlas for the database, Vercel for the web app, and Render for the Express API | Use Atlas as the managed database, Vercel's private deployment access for the web app, and Render's regional outbound ranges for an Atlas allowlist | 2026-12-19 |
 | D-024 | Polish the UI and add purposeful animations before starting 0.9 release-readiness work | Improve the current experience before deployment and release decisions | 2026-12-19 |
+| D-025 | Keep the first hosted version private to one user, with Vercel Authentication and a server-only shared API secret | Avoid public journal access and keep the private API credential out of browser code | 2026-12-19 |
 
 ## Open before the relevant milestone
 

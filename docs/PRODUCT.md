@@ -92,4 +92,4 @@ AI is an optional review aid. The 0.8 slice requests a draft from Groq using onl
 
 ## Online access discussion
 
-Online access is not implemented yet. Local development is connected to MongoDB Atlas and starts with fresh data; Docker remains available as a local fallback. Before public access, define who can use the app, sign-in and account recovery, production network access, and backup/restore. Vercel is the first app-hosting option to evaluate. The current fixed local owner and localhost-only API are development choices, not an online privacy boundary. See the [architecture preparation notes](ARCHITECTURE.md#online-readiness).
+Online access is being prepared as a private single-user deployment: Next.js on Vercel, Express on Render, and MongoDB Atlas. The Vercel deployment is protected by Vercel Authentication; the Render API accepts requests from the server-side web proxy using a secret that is not sent to the browser. Render free services may sleep when idle. Public multi-user accounts and account recovery are not part of this first hosting step. See the [architecture preparation notes](ARCHITECTURE.md#online-readiness).

@@ -58,7 +58,7 @@ npm run build
 
 The current setup is intentionally local-only. The API listens on `127.0.0.1`, MongoDB is exposed only on localhost, and API records use a fixed `local-owner` identity. These are not online account controls. Do not expose this API or database to the public internet in its current form.
 
-Before an online release, the project needs decisions and implementation for authentication, deriving each record's owner from the signed-in identity, hosting for the web/API, production configuration and secrets, HTTPS and allowed web origins, and a backup/restore plan. Atlas is verified for local development; production network access and environment separation still need configuration. The API and web configuration currently assume local addresses. See [Architecture](docs/ARCHITECTURE.md#online-readiness) for the preparation checklist.
+The first hosted version is planned as a private single-user app: Vercel for the web app, Render for the API, and Atlas for MongoDB. Deployment protection, server-side API access, production secrets, Atlas IP allowlisting, and live verification are still being configured. See [Architecture](docs/ARCHITECTURE.md#online-readiness) for the deployment plan.
 
 ## Documentation
 

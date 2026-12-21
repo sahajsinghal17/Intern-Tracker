@@ -86,7 +86,7 @@ Refine accessibility, responsive behavior, reliability, privacy, and backup/expo
 
 ## Upcoming planning discussion — Online access
 
-Before choosing a host or changing the app, review the [online-readiness notes](ARCHITECTURE.md#online-readiness). Atlas is verified for local development, while the API still binds to loopback and all records use one fixed owner identifier. The discussion should settle the intended audience and access model first, then evaluate Vercel deployment and production database access. Authentication and public deployment are not implemented.
+Atlas is verified for local development. Hosting preparation targets a private single-user deployment with the web app on Vercel and the Express API on Render. The API has a same-origin web proxy and a server-only shared secret; deployment, Vercel access protection, Render environment values, Atlas network allowlisting, and live verification remain to be completed. The fixed `local-owner` is only appropriate while this deployment remains private to one person. See [online-readiness notes](ARCHITECTURE.md#online-readiness).
 
 ## 1.0 — Dependable personal release
 

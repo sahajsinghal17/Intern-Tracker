@@ -106,16 +106,19 @@ The goals page sends only the requested Monday week start to Express. The API ca
 
 ## Online readiness
 
-The current project is configured for local development and is not ready to expose to the internet. Local API connectivity to MongoDB Atlas has been verified. Existing Docker records will not be migrated; the owner chose to start fresh in Atlas.
+The local API has verified its connection to MongoDB Atlas. Existing Docker records will not be migrated; the owner chose to start fresh in Atlas. Hosting is being prepared as a private single-user deployment with the Next.js web app on Vercel and the Express API on Render.
 
-- `api/src/server.ts` listens on `127.0.0.1`; `compose.yaml` binds MongoDB to `127.0.0.1:27017`. Keep Docker available as a local fallback. Hosted API binding and Atlas network access must later be configured without making the database publicly reachable.
-- `api/.env.example` currently supplies a local MongoDB URI, API port, and one web origin. Web features accept `NEXT_PUBLIC_API_URL`, defaulting to the local API URL. Production values need to be supplied by the hosting environment, with credentials stored as host-managed secrets rather than committed files.
-- CORS currently allows one local web origin. Production web/API origins and any credentialed authentication requests need a deliberate policy.
-- There is no sign-in, session verification, or account recovery. The fixed local owner is not a security boundary; authentication and server-side authorization are prerequisites to remote access.
+- `api/src/server.ts` listens on Render's assigned port; `compose.yaml` keeps the optional local MongoDB fallback bound to `127.0.0.1:27017`.
+- `render.yaml` describes a free Render Node web service rooted at `api`, built with `npm ci && npm run build`, started with `npm start`, and checked at `/healthz`. Render's free service sleeps after 15 idle minutes and may take about a minute to wake.
+- The Vercel Next.js app uses same-origin `/api` requests through `web/src/app/api/[...path]/route.ts`. The server-only proxy forwards to `API_ORIGIN` and authenticates to Render using `API_SHARED_SECRET`; the secret is never sent to the browser. The local default still calls `http://127.0.0.1:4000/api` directly.
+- Vercel Deployment Protection should use Vercel Authentication for all deployments. The Render API also checks the shared secret on `/api/*`; `/healthz` reveals only service health so Render can run its health checks.
+- Set `MONGODB_URI`, `API_SHARED_SECRET`, and optional `GROQ_API_KEY` as Render secrets. Set `API_ORIGIN`, the same `API_SHARED_SECRET`, and `NEXT_PUBLIC_API_URL=/api` in Vercel. `WEB_ORIGIN` should match the deployed web origin.
+- Atlas should allowlist the Render service's outbound IP ranges for the chosen region. Render's default ranges are shared across Render services in that region; dedicated egress addresses are a paid option. Do not open Atlas to `0.0.0.0/0` for this deployment.
+- The fixed `local-owner` remains suitable only while the deployment is private to one person. Vercel authentication and the server-only API key gate access; this does not implement application accounts or account recovery.
 - Keep the old Docker volume intact unless the owner later chooses to remove it. For local Atlas access, use a database user with only the required database access and allowlist the current development IP; do not use a broad `0.0.0.0/0` access entry as a shortcut.
-- Production readiness also requires HTTPS, environment separation, database access controls and encrypted connections where supported, operational error visibility, and a recovery plan. Provider choice and single-user versus multi-user access remain open decisions.
+- Production readiness also requires confirming deployment protection, environment separation, Atlas access rules, operational error visibility, and a recovery plan.
 
-The agreed order is: (1) Atlas local connection and fresh app reads/writes (complete), (2) polish the UI before 0.9, (3) decide authentication and single-user versus multi-user access before any public deployment, then (4) evaluate deploying the Next.js and Express apps and configure production secrets, origins, and Atlas network access. Vercel is the intended first hosting option to evaluate; its Express support may fit the separate API, but the app entrypoint, monorepo settings, and runtime database connection behavior still need a deployment-specific review.
+The agreed order is: (1) Atlas local connection and fresh app reads/writes (complete), (2) prepare the deployment split and private access gate, (3) create the Render API service and set secrets, (4) allowlist the Render outbound ranges in Atlas, and (5) deploy the Vercel web app with all-deployment authentication and production environment values. The Render region should be selected near the Atlas cluster.
 
 ## Design constraint
 
